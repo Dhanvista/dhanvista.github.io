@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SkylineNest — Interactive Real Estate Demo | Site · Dhanvesta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f8faff;--ink:#0b1220;--body:#334155;--blue:#1d4ed8;--indigo:#3730a3;--gold:#eab308;--line:#dbe5f6}
+*{box-sizing:border-box;margin:0}
+body{font:400 15.5px/1.6 "Figtree",system-ui,sans-serif;color:var(--body);background:var(--bg);overflow-x:hidden}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;color:var(--ink);line-height:1.1;letter-spacing:-.02em}
+.demo-bar{background:linear-gradient(90deg,#0b1220,#1e3a8a);color:#fff;font-size:12.5px;padding:8px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.demo-bar a{color:#fde047;font-weight:700;text-decoration:none}
+.wrap{max-width:1080px;margin:auto;padding:0 20px}
+header{background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{font:800 1.32rem "Bricolage Grotesque",sans-serif;color:var(--ink);text-decoration:none}
+.logo span{color:var(--blue)}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:12px;padding:11px 20px;font:700 .92rem "Figtree",sans-serif;cursor:pointer;text-decoration:none;transition:transform .15s}
+.btn-b{background:linear-gradient(135deg,#1d4ed8,#3730a3);color:#fff;box-shadow:0 10px 24px rgba(29,78,216,.28)}
+.btn-b:hover{transform:translateY(-2px)}
+.hero{padding:52px 0;background:radial-gradient(500px 300px at 88% 18%,rgba(234,179,8,.18),transparent 70%),radial-gradient(480px 260px at 8% 85%,rgba(29,78,216,.14),transparent 70%)}
+.hgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+.gold-pill{display:inline-block;background:#fef9c3;color:#854d0e;font:800 .74rem "Figtree",sans-serif;text-transform:uppercase;letter-spacing:.08em;padding:5px 12px;border-radius:99px;margin-bottom:14px}
+h1{font-size:clamp(2.2rem,5vw,3.4rem);margin-bottom:12px}
+h1 span{color:var(--blue)}
+.showcase{background:linear-gradient(145deg,#0f172a,#1e3a8a);color:#fff;border-radius:26px;padding:24px;box-shadow:0 26px 56px rgba(15,23,42,.28)}
+.city-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.ctab{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.26);border-radius:99px;padding:6px 14px;font:700 .8rem "Figtree",sans-serif;cursor:pointer}
+.ctab.act{background:#fde047;color:#0f172a;border-color:#fde047}
+.p-preview{margin-top:16px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:18px}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 10px 24px rgba(15,23,42,.05)}
+.loc{font:800 .74rem "Figtree",sans-serif;text-transform:uppercase;color:var(--blue);letter-spacing:.08em}
+footer{background:#0b1220;color:#cbd5e1;padding:28px 0;font-size:.88rem;text-align:center;margin-top:44px}
+footer a{color:#fde047}
+@media(max-width:780px){.hgrid,.cards3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="demo-bar">
+ <span>&#10024; <b>Interactive Demo Concept</b> &mdash; Real Estate Landing Page by <b>Site &middot; Dhanvesta. Abhishek Kumar</b></span>
+ <a href="../contact.html?service=website&amp;note=I%20liked%20the%20SkylineNest%20Real%20Estate%20demo%20and%20want%20a%20landing%20page%20from%20%E2%82%B93%2C999.#brief">Order this style from &#8377;3,999 &rarr;</a>
+</div>
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="#">Skyline<span>Nest</span></a>
+  <a class="btn btn-b" href="#visit">Book Site Visit</a>
+ </div>
+</header>
+<section class="hero">
+ <div class="wrap hgrid">
+  <div>
+   <span class="gold-pill">3 BHK &amp; Villas &middot; Delhi NCR</span>
+   <h1>Find Spaces <span>Built for Living</span></h1>
+   <p>Sunlit residences, bespoke interiors and RERA-ready luxury developments across South Delhi, Gurugram and Noida.</p>
+   <div style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap">
+    <a class="btn btn-b" href="#homes">Explore Homes</a>
+    <a class="btn" href="#visit" style="background:#fff;border:1.5px solid var(--line);color:var(--ink)">Schedule Tour</a>
+   </div>
+  </div>
+  <div class="showcase" id="visit">
+   <div style="font:700 .78rem 'Figtree',sans-serif;text-transform:uppercase;letter-spacing:.1em;color:#fde047">Interactive Project Switcher</div>
+   <div class="city-tabs" id="ctabs">
+    <button class="ctab act" data-city="South Delhi" data-desc="Boutique builder floors with private terrace gardens &amp; EV parking." type="button">South Delhi</button>
+    <button class="ctab" data-city="Gurugram" data-desc="Skyline Golf Course Extension towers with clubhouse &amp; infinity pool." type="button">Gurugram</button>
+    <button class="ctab" data-city="Noida" data-desc="Expressway green-facing family residences with smart-home security." type="button">Noida</button>
+   </div>
+   <div class="p-preview">
+    <h3 id="cTitle" style="color:#fff;font-size:1.35rem;margin-bottom:6px">South Delhi Residences</h3>
+    <p id="cDesc" style="color:#e2e8f0;font-size:.92rem">Boutique builder floors with private terrace gardens &amp; EV parking.</p>
+    <button class="btn" id="visitBtn" type="button" style="width:100%;margin-top:14px;background:#fde047;color:#0f172a">Request Demo Brochure</button>
+    <div id="vOk" style="display:none;margin-top:10px;color:#bbf7d0;font-weight:700;font-size:.86rem"></div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="homes" style="padding:20px 0">
+ <div class="wrap">
+  <h2>Signature Locations</h2>
+  <div class="cards3">
+   <div class="card"><span class="loc">South Delhi</span><h3>GK &amp; Panchsheel Floors</h3><p>Corner plots, Italian marble foyers and private lift access.</p></div>
+   <div class="card"><span class="loc">Gurugram</span><h3>Horizon Sky Towers</h3><p>Panoramic decks, wellness club and 3-tier concierge security.</p></div>
+   <div class="card"><span class="loc">Noida</span><h3>Parkside Villas</h3><p>Sun-filled courtyards overlooking landscaped central greens.</p></div>
+  </div>
+ </div>
+</section>
+<footer><div class="wrap">SkylineNest is a fictional sample real estate concept created by <b>Site &middot; Dhanvesta. Abhishek Kumar</b> (<a href="../index.html">sitebanao.info</a>).</div></footer>
+<script>
+var ct="South Delhi";
+document.querySelectorAll("#ctabs .ctab").forEach(function(b){
+ b.addEventListener("click",function(){
+  document.querySelectorAll("#ctabs .ctab").forEach(function(x){x.classList.remove("act")});
+  b.classList.add("act");ct=b.dataset.city;
+  document.getElementById("cTitle").textContent=ct+" Residences";
+  document.getElementById("cDesc").textContent=b.dataset.desc;
+  document.getElementById("vOk").style.display="none";
+ });
+});
+document.getElementById("visitBtn").addEventListener("click",function(){
+ var ok=document.getElementById("vOk");ok.style.display="block";
+ ok.textContent="✓ Demo brochure requested for "+ct+"! Real sites deliver leads straight to WhatsApp & CRM.";
+});
+</script>
+</body>
+</html>

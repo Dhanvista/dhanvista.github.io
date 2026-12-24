@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VerveThreads — Interactive D2C Store Demo | Site · Dhanvesta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fffaf5;--ink:#141127;--body:#3c3756;--coral:#f97316;--pink:#ec4899;--violet:#7c3aed;--line:#f1e1d4}
+*{box-sizing:border-box;margin:0}
+body{font:400 15.5px/1.6 "Figtree",system-ui,sans-serif;color:var(--body);background:var(--bg);overflow-x:hidden}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;color:var(--ink);line-height:1.08;letter-spacing:-.02em}
+.demo-bar{background:linear-gradient(90deg,#3b0764,#be185d);color:#fff;font-size:12.5px;padding:8px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.demo-bar a{color:#fde68a;font-weight:700;text-decoration:none}
+.wrap{max-width:1100px;margin:auto;padding:0 20px}
+header{background:rgba(255,250,245,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.nav{display:flex;align-items:center;justify-content:space-between;height:66px;gap:12px}
+.logo{font:800 1.4rem "Bricolage Grotesque",sans-serif;color:var(--ink);text-decoration:none;letter-spacing:-.03em}
+.logo span{color:var(--coral)}
+.cart-btn{background:var(--ink);color:#fff;border:0;border-radius:99px;padding:9px 18px;font:700 .88rem "Figtree",sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.cart-btn b{background:var(--coral);color:#fff;border-radius:99px;padding:1px 8px;font-size:.78rem}
+.hero{padding:48px 0;background:radial-gradient(500px 300px at 90% 10%,rgba(236,72,153,.20),transparent 70%),radial-gradient(420px 260px at 10% 90%,rgba(249,115,22,.18),transparent 70%)}
+.hgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+.tag{display:inline-block;background:linear-gradient(90deg,var(--coral),var(--pink));color:#fff;font:800 .74rem "Figtree",sans-serif;text-transform:uppercase;letter-spacing:.08em;padding:5px 12px;border-radius:99px;margin-bottom:14px}
+h1{font-size:clamp(2.2rem,5vw,3.5rem);margin-bottom:12px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--violet),var(--pink),var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:14px;padding:12px 22px;font:700 .94rem "Figtree",sans-serif;cursor:pointer;text-decoration:none;transition:transform .15s}
+.btn-c{background:linear-gradient(135deg,var(--coral),var(--pink));color:#fff;box-shadow:0 10px 24px rgba(236,72,153,.28)}
+.btn-c:hover{transform:translateY(-2px)}
+.drop-card{border-radius:28px;padding:28px;background:linear-gradient(145deg,#7c3aed,#ec4899 55%,#f97316);color:#fff;box-shadow:0 26px 56px rgba(124,58,237,.30);text-align:center}
+.sneaker{font-size:84px;filter:drop-shadow(0 20px 20px rgba(0,0,0,.28));transform:rotate(-10deg);display:inline-block;margin:10px 0}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 22px}
+.fbtn{border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:8px 16px;border-radius:99px;font:700 .86rem "Figtree",sans-serif;cursor:pointer}
+.fbtn.act,.fbtn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.pcard{background:#fff;border:1.5px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .18s}
+.pcard:hover{transform:translateY(-4px)}
+.pimg{height:150px;display:grid;place-items:center;font-size:56px}
+.g1{background:linear-gradient(135deg,#ffedd5,#fbcfe8)}
+.g2{background:linear-gradient(135deg,#ede9fe,#c7d2fe)}
+.g3{background:linear-gradient(135deg,#fef3c7,#fed7aa)}
+.g4{background:linear-gradient(135deg,#d1fae5,#bae6fd)}
+.pbody{padding:14px;display:flex;flex-direction:column;flex:1}
+.pbody small{font:700 .72rem "Figtree",sans-serif;text-transform:uppercase;color:var(--violet)}
+.pbody h3{font-size:1.05rem;margin:4px 0}
+.prow{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px}
+.add{border:0;background:var(--coral);color:#fff;border-radius:10px;padding:7px 12px;font:700 .8rem "Figtree",sans-serif;cursor:pointer}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#141127;color:#fff;padding:10px 18px;border-radius:99px;font:700 .86rem "Figtree",sans-serif;display:none;z-index:50;box-shadow:0 12px 28px rgba(0,0,0,.25)}
+footer{background:#141127;color:#d6d0ea;padding:28px 0;font-size:.88rem;text-align:center;margin-top:44px}
+footer a{color:#fde68a}
+@media(max-width:860px){.hgrid{grid-template-columns:1fr}.pgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.pgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="demo-bar">
+ <span>&#10024; <b>Interactive Demo Concept</b> &mdash; D2C Store built by <b>Site &middot; Dhanvesta. Abhishek Kumar</b></span>
+ <a href="../contact.html?service=website&amp;note=I%20liked%20the%20VerveThreads%20Store%20demo%20and%20want%20an%20online%20store%20landing%20page.#brief">Order this style &rarr;</a>
+</div>
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="#">Verve<span>Threads</span></a>
+  <button class="cart-btn" id="bagBtn" type="button">Bag <b id="bagCount">0</b></button>
+ </div>
+</header>
+<section class="hero">
+ <div class="wrap hgrid">
+  <div>
+   <span class="tag">Drop 09 &bull; Live Now</span>
+   <h1>Color Meets <em>Street Comfort</em></h1>
+   <p>Breathable oversized tees, bold sneakers and everyday carry essentials designed for Indian summers. Free shipping &amp; WhatsApp checkout demo.</p>
+   <div style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap">
+    <a class="btn btn-c" href="#catalog">Shop New Drops</a>
+    <a class="btn" href="#catalog" style="background:#fff;border:1.5px solid var(--line);color:var(--ink)">Filter Styles</a>
+   </div>
+  </div>
+  <div class="drop-card">
+   <div style="font:700 .78rem 'Figtree',sans-serif;text-transform:uppercase;letter-spacing:.1em;opacity:.9">Featured Drop</div>
+   <div class="sneaker">&#128095;</div>
+   <h2 style="color:#fff;font-size:1.7rem">Pulse Runner X</h2>
+   <p style="color:#fde68a;font-weight:700;margin-top:4px">Limited Sample Collection</p>
+  </div>
+ </div>
+</section>
+<section id="catalog" style="padding:24px 0 12px">
+ <div class="wrap">
+  <h2>Trending Picks</h2>
+  <div class="filters" id="filters">
+   <button class="fbtn act" data-c="all" type="button">All</button>
+   <button class="fbtn" data-c="footwear" type="button">Footwear</button>
+   <button class="fbtn" data-c="apparel" type="button">Apparel</button>
+   <button class="fbtn" data-c="accessories" type="button">Accessories</button>
+  </div>
+  <div class="pgrid" id="pgrid">
+   <div class="pcard" data-c="footwear"><div class="pimg g1">&#128095;</div><div class="pbody"><small>Footwear</small><h3>Pulse Runner X</h3><div class="prow"><b>Sample</b><button class="add" type="button">+ Add</button></div></div></div>
+   <div class="pcard" data-c="apparel"><div class="pimg g2">&#128085;</div><div class="pbody"><small>Apparel</small><h3>Cloud Oversized Tee</h3><div class="prow"><b>Sample</b><button class="add" type="button">+ Add</button></div></div></div>
+   <div class="pcard" data-c="accessories"><div class="pimg g3">&#127890;</div><div class="pbody"><small>Accessories</small><h3>Metro Daypack</h3><div class="prow"><b>Sample</b><button class="add" type="button">+ Add</button></div></div></div>
+   <div class="pcard" data-c="apparel"><div class="pimg g4">&#129509;</div><div class="pbody"><small>Apparel</small><h3>Aero Fleece Hoodie</h3><div class="prow"><b>Sample</b><button class="add" type="button">+ Add</button></div></div></div>
+  </div>
+ </div>
+</section>
+<div class="toast" id="toast">Added to demo bag!</div>
+<footer><div class="wrap">VerveThreads is a fictional sample storefront concept created by <b>Site &middot; Dhanvesta. Abhishek Kumar</b> (<a href="../index.html">sitebanao.info</a>).</div></footer>
+<script>
+var count=0,bc=document.getElementById("bagCount"),toast=document.getElementById("toast"),tt;
+document.querySelectorAll(".add").forEach(function(b){
+ b.addEventListener("click",function(){
+  count++;bc.textContent=count;toast.textContent="Added to demo bag ("+count+" item"+(count>1?"s":"")+")!";
+  toast.style.display="block";clearTimeout(tt);tt=setTimeout(function(){toast.style.display="none"},1800);
+ });
+});
+document.getElementById("bagBtn").addEventListener("click",function(){
+ toast.textContent=count?("Demo checkout ready for "+count+" item(s) — real stores connect Razorpay/WhatsApp!"):"Tap + Add on any product to test the live bag.";
+ toast.style.display="block";clearTimeout(tt);tt=setTimeout(function(){toast.style.display="none"},2600);
+});
+document.querySelectorAll("#filters .fbtn").forEach(function(f){
+ f.addEventListener("click",function(){
+  document.querySelectorAll("#filters .fbtn").forEach(function(x){x.classList.remove("act")});
+  f.classList.add("act");var c=f.dataset.c;
+  document.querySelectorAll("#pgrid .pcard").forEach(function(card){card.style.display=(c==="all"||card.dataset.c===c)?"flex":"none"});
+ });
+});
+</script>
+</body>
+</html>

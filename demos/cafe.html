@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Masala & Roast — Interactive Café Demo | Site · Dhanvesta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fffbf2;--ink:#2a170e;--body:#573b2c;--amber:#f59e0b;--terra:#ea580c;--leaf:#16a34a;--line:#f1dfc8}
+*{box-sizing:border-box;margin:0}
+body{font:400 15.5px/1.6 "Figtree",system-ui,sans-serif;color:var(--body);background:var(--bg);overflow-x:hidden}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;color:var(--ink);line-height:1.1;letter-spacing:-.02em}
+.demo-bar{background:linear-gradient(90deg,#2a170e,#9a3412);color:#fff;font-size:12.5px;padding:8px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.demo-bar a{color:#fde68a;font-weight:700;text-decoration:none}
+.wrap{max-width:1080px;margin:auto;padding:0 20px}
+header{background:rgba(255,251,242,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{font:800 1.35rem "Bricolage Grotesque",sans-serif;color:var(--ink);text-decoration:none}
+.logo span{color:var(--terra)}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:12px;padding:11px 20px;font:700 .92rem "Figtree",sans-serif;cursor:pointer;text-decoration:none;transition:transform .15s}
+.btn-o{background:linear-gradient(135deg,var(--amber),var(--terra));color:#fff;box-shadow:0 10px 24px rgba(234,88,12,.28)}
+.btn-o:hover{transform:translateY(-2px)}
+.hero{padding:52px 0;background:radial-gradient(480px 280px at 85% 25%,rgba(245,158,11,.24),transparent 70%),radial-gradient(360px 220px at 12% 85%,rgba(234,88,12,.14),transparent 70%)}
+.hgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+.pill{display:inline-block;background:#fef3c7;color:#92400e;font:800 .76rem "Figtree",sans-serif;padding:5px 12px;border-radius:99px;margin-bottom:14px}
+h1{font-size:clamp(2.2rem,5vw,3.4rem);margin-bottom:12px}
+h1 span{color:var(--terra)}
+.plate{background:linear-gradient(145deg,#ea580c,#b45309);color:#fff;border-radius:28px;padding:28px;text-align:center;box-shadow:0 26px 52px rgba(180,83,9,.28)}
+.emoji-big{font-size:80px;margin:6px 0;filter:drop-shadow(0 18px 18px rgba(0,0,0,.28))}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.tab{border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:8px 16px;border-radius:99px;font:700 .88rem "Figtree",sans-serif;cursor:pointer}
+.tab.act{background:var(--terra);color:#fff;border-color:var(--terra)}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.dish{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:8px;box-shadow:0 8px 20px rgba(42,23,14,.05)}
+.veg{display:inline-block;font:800 .7rem "Figtree",sans-serif;color:var(--leaf);background:#dcfce7;padding:3px 9px;border-radius:99px;align-self:flex-start}
+.rbox{margin-top:36px;background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:24px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.ok{color:#15803d;font-weight:700;font-size:.9rem;display:none;margin-top:6px}
+footer{background:#2a170e;color:#e7cfba;padding:28px 0;font-size:.88rem;text-align:center;margin-top:44px}
+footer a{color:#fde68a}
+@media(max-width:780px){.hgrid,.menu-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="demo-bar">
+ <span>&#10024; <b>Interactive Demo Concept</b> &mdash; Café Landing Page built by <b>Site &middot; Dhanvesta. Abhishek Kumar</b></span>
+ <a href="../contact.html?service=website&amp;note=I%20liked%20the%20Masala%20%26%20Roast%20Cafe%20demo%20and%20want%20a%20landing%20page%20from%20%E2%82%B93%2C999.#brief">Order this style from &#8377;3,999 &rarr;</a>
+</div>
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="#">Masala <span>&amp;</span> Roast</a>
+  <a class="btn btn-o" href="#reserve">Reserve Table</a>
+ </div>
+</header>
+<section class="hero">
+ <div class="wrap hgrid">
+  <div>
+   <span class="pill">Open Daily &middot; 9 AM &ndash; 11 PM</span>
+   <h1>Freshly Brewed, <span>Boldly Spiced</span></h1>
+   <p>Single-origin cold brews, wood-fired flatbreads and artisanal bowls made fresh to order. Perfect for WhatsApp takeaway &amp; table bookings.</p>
+   <div style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap">
+    <a class="btn btn-o" href="#menu">Explore Menu</a>
+    <a class="btn" href="#reserve" style="background:#fff;border:1.5px solid var(--line);color:var(--ink)">Book a Table</a>
+   </div>
+  </div>
+  <div class="plate">
+   <div style="font:700 .78rem 'Figtree',sans-serif;text-transform:uppercase;letter-spacing:.1em;opacity:.92">Chef's Highlight</div>
+   <div class="emoji-big">&#9749;</div>
+   <h2 style="color:#fff;font-size:1.65rem">Saffron Cold Brew Tonic</h2>
+   <p style="color:#fef3c7;margin-top:6px">House-roasted Arabica layered with chilled citrus &amp; Kashmiri saffron notes.</p>
+  </div>
+ </div>
+</section>
+<section id="menu" style="padding:20px 0">
+ <div class="wrap">
+  <h2>Signature Menu</h2>
+  <div class="tabs" id="tabs">
+   <button class="tab act" data-t="all" type="button">All Specials</button>
+   <button class="tab" data-t="coffee" type="button">Coffee &amp; Drinks</button>
+   <button class="tab" data-t="food" type="button">Bowls &amp; Bakery</button>
+  </div>
+  <div class="menu-grid" id="mgrid">
+   <div class="dish" data-t="food"><span class="veg">VEG</span><h3>Truffle Paneer Bowl</h3><p>Char-grilled paneer, herb rice, roasted peppers &amp; house mint aioli.</p></div>
+   <div class="dish" data-t="coffee"><span class="veg">CHILLED</span><h3>Cold Brew Tonic</h3><p>18-hour slow steeped Arabica poured over sparkling orange zest tonic.</p></div>
+   <div class="dish" data-t="food"><span class="veg">BAKERY</span><h3>Saffron Brioche</h3><p>Warm toasted brioche finished with cardamom butter &amp; pistachio crumble.</p></div>
+  </div>
+  <div class="rbox" id="reserve">
+   <div><h3 style="margin:0">Reserve a Table (Interactive Demo)</h3><p style="font-size:.9rem">Test the instant booking flow real cafés use with WhatsApp confirmation.</p><div class="ok" id="rOk"></div></div>
+   <button class="btn btn-o" id="rBtn" type="button">Book Table for 2 &bull; 8:00 PM</button>
+  </div>
+ </div>
+</section>
+<footer><div class="wrap">Masala &amp; Roast is a fictional sample café concept created by <b>Site &middot; Dhanvesta. Abhishek Kumar</b> (<a href="../index.html">sitebanao.info</a>).</div></footer>
+<script>
+document.querySelectorAll("#tabs .tab").forEach(function(t){
+ t.addEventListener("click",function(){
+  document.querySelectorAll("#tabs .tab").forEach(function(x){x.classList.remove("act")});
+  t.classList.add("act");var k=t.dataset.t;
+  document.querySelectorAll("#mgrid .dish").forEach(function(d){d.style.display=(k==="all"||d.dataset.t===k)?"flex":"none"});
+ });
+});
+document.getElementById("rBtn").addEventListener("click",function(){
+ var ok=document.getElementById("rOk");ok.style.display="block";
+ ok.textContent="✓ Demo table reserved for 2 at 8:00 PM! Real websites send confirmations directly to WhatsApp.";
+});
+</script>
+</body>
+</html>

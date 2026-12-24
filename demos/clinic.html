@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AuraSmile Care — Interactive Clinic Demo | Site · Dhanvesta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4fdfa;--ink:#092524;--body:#2c4d4b;--teal:#0d9488;--teal-d:#0f766e;--mint:#ccfbf1;--sky:#2563eb;--gold:#f59e0b;--line:#cdece6;--card:#fff}
+*{box-sizing:border-box;margin:0}
+body{font:400 15.5px/1.6 "Figtree",system-ui,sans-serif;color:var(--body);background:var(--bg);overflow-x:hidden}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;color:var(--ink);line-height:1.1;letter-spacing:-.02em}
+.demo-bar{background:linear-gradient(90deg,#0f172a,#1e3a8a);color:#fff;font-size:12.5px;padding:8px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.demo-bar a{color:#fde68a;font-weight:700;text-decoration:none}
+.wrap{max-width:1080px;margin:auto;padding:0 20px}
+header{background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:14px}
+.logo{display:flex;align-items:center;gap:9px;font:800 1.25rem "Bricolage Grotesque",sans-serif;color:var(--ink);text-decoration:none}
+.logo-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#0d9488,#06b6d4);color:#fff;display:grid;place-items:center}
+.nav-links{display:flex;gap:18px;font-weight:600;font-size:.92rem}
+.nav-links a{color:var(--body);text-decoration:none}
+.nav-links a:hover{color:var(--teal)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:11px 20px;font:700 .92rem "Figtree",sans-serif;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn-p{background:linear-gradient(135deg,#0d9488,#0284c7);color:#fff;box-shadow:0 8px 20px rgba(13,148,136,.28)}
+.btn-p:hover{transform:translateY(-2px)}
+.btn-o{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.hero{padding:52px 0 46px;background:radial-gradient(500px 300px at 85% 20%,rgba(6,182,212,.18),transparent 70%),radial-gradient(400px 260px at 10% 80%,rgba(16,185,129,.16),transparent 70%),linear-gradient(180deg,#fff,#ecfdf5)}
+.grid2{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);color:var(--teal-d);font:700 .78rem "Figtree",sans-serif;padding:5px 12px;border-radius:99px;margin-bottom:14px;box-shadow:0 6px 16px rgba(13,148,136,.08)}
+h1{font-size:clamp(2rem,4.6vw,3.15rem);margin-bottom:14px}
+h1 span{color:var(--teal)}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.stats{display:flex;gap:24px;margin-top:26px;flex-wrap:wrap;font-size:.86rem}
+.stats b{display:block;font:800 1.35rem "Bricolage Grotesque",sans-serif;color:var(--ink)}
+.hero-art{position:relative;border-radius:26px;padding:24px;background:linear-gradient(145deg,#0f766e,#0284c7);color:#fff;box-shadow:0 26px 55px rgba(13,148,136,.28);overflow:hidden}
+.hero-art::after{content:"";position:absolute;inset:-40px auto auto -40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.12)}
+.clinic-card{position:relative;z-index:1;background:rgba(255,255,255,.15);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.28);border-radius:18px;padding:18px;margin-top:16px}
+.slot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.slot{background:rgba(255,255,255,.92);color:var(--ink);border:0;border-radius:10px;padding:9px 6px;font:700 .8rem "Figtree",sans-serif;cursor:pointer;transition:all .15s}
+.slot.sel,.slot:hover{background:#fde047;color:#0f172a;transform:translateY(-1px)}
+.rating-badge{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--ink);font:800 .85rem "Figtree",sans-serif;padding:6px 12px;border-radius:99px;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.rating-badge span{color:var(--gold)}
+section{padding:52px 0}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 10px 24px rgba(9,37,36,.05);transition:transform .18s}
+.card:hover{transform:translateY(-4px)}
+.ico{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;margin-bottom:14px;font-size:22px}
+.i1{background:#ccfbf1;color:#0f766e}.i2{background:#dbeafe;color:#1d4ed8}.i3{background:#fef3c7;color:#b45309}
+.book-ok{margin-top:12px;background:#dcfce7;color:#14532d;padding:10px 12px;border-radius:10px;font-size:.85rem;font-weight:700;display:none}
+.doc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:22px}
+.doc{display:flex;gap:14px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:16px}
+.avatar{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#14b8a6,#3b82f6);color:#fff;font:800 1.2rem "Bricolage Grotesque",sans-serif;display:grid;place-items:center;flex:none}
+footer{background:#092524;color:#a7d9d3;padding:28px 0;font-size:.88rem;text-align:center}
+footer a{color:#fde68a}
+@media(max-width:760px){.grid2,.cards3,.doc-grid{grid-template-columns:1fr}.nav-links{display:none}}
+</style>
+</head>
+<body>
+<div class="demo-bar">
+ <span>&#10024; <b>Interactive Demo Concept</b> &mdash; Clinic Landing Page built by <b>Site &middot; Dhanvesta. Abhishek Kumar</b></span>
+ <a href="../contact.html?service=website&amp;note=I%20liked%20the%20AuraSmile%20Clinic%20demo%20and%20want%20a%20landing%20page%20from%20%E2%82%B93%2C999.#brief">Order this style from &#8377;3,999 &rarr;</a>
+</div>
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="#"><span class="logo-mark">&#10022;</span>AuraSmile Care</a>
+  <div class="nav-links"><a href="#treatments">Treatments</a><a href="#doctors">Doctors</a><a href="#book">Book Visit</a></div>
+  <a class="btn btn-p" href="#book">Book Appointment</a>
+ </div>
+</header>
+<section class="hero">
+ <div class="wrap grid2">
+  <div>
+   <span class="pill">&#9733; South Delhi's Gentle Dental Studio</span>
+   <h1>Brighter Smiles, <span>Zero-Fear</span> Modern Care</h1>
+   <p>Digital X-rays, painless aligners and warm specialists &mdash; trusted by families across Delhi NCR for calm, transparent dental visits.</p>
+   <div class="acts">
+    <a class="btn btn-p" href="#book">Book Free Checkup</a>
+    <a class="btn btn-o" href="#treatments">View Treatments</a>
+   </div>
+   <div class="stats"><div><b>4.9 &#9733;</b>520+ Google reviews</div><div><b>12+ yrs</b>Specialist experience</div><div><b>Same Day</b>Emergency slots</div></div>
+  </div>
+  <div class="hero-art" id="book">
+   <span class="rating-badge"><span>&#9733;&#9733;&#9733;&#9733;&#9733;</span> 4.9 Rated Clinic</span>
+   <h2 style="color:#fff;font-size:1.55rem;margin-top:16px">Quick Appointment Slot</h2>
+   <p style="color:#d1fae5;font-size:.9rem;margin-top:4px">Pick a preferred time (demo interaction):</p>
+   <div class="clinic-card">
+    <div style="font-weight:700;font-size:.86rem;color:#ecfeff">Today &amp; Tomorrow Slots</div>
+    <div class="slot-grid" id="slots">
+     <button class="slot sel" type="button">10:30 AM</button>
+     <button class="slot" type="button">12:00 PM</button>
+     <button class="slot" type="button">2:30 PM</button>
+     <button class="slot" type="button">4:00 PM</button>
+     <button class="slot" type="button">5:30 PM</button>
+     <button class="slot" type="button">7:00 PM</button>
+    </div>
+    <button class="btn" id="confirmBtn" type="button" style="width:100%;margin-top:12px;background:#fde047;color:#0f172a">Confirm Demo Slot (10:30 AM)</button>
+    <div class="book-ok" id="bookOk">&#10003; Demo booked! Real sites send this instantly to your WhatsApp &amp; email.</div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="treatments">
+ <div class="wrap">
+  <h2>Popular Dental Treatments</h2>
+  <p>Clear care plans with digital previews before any procedure.</p>
+  <div class="cards3">
+   <div class="card"><div class="ico i1">&#129463;</div><h3>Teeth Whitening</h3><p>Safe, single-visit whitening for naturally brighter shades with zero enamel harshness.</p></div>
+   <div class="card"><div class="ico i2">&#10024;</div><h3>Clear Aligners</h3><p>Invisible custom trays mapped with 3D scanning so you preview your smile first.</p></div>
+   <div class="card"><div class="ico i3">&#128737;</div><h3>Painless Root Canal</h3><p>Precision rotary care under gentle anaesthesia for fast, comfortable relief.</p></div>
+  </div>
+ </div>
+</section>
+<section id="doctors" style="background:#fff;border-top:1px solid var(--line)">
+ <div class="wrap">
+  <h2>Meet Our Specialists</h2>
+  <div class="doc-grid">
+   <div class="doc"><div class="avatar">DR</div><div><h3 style="font-size:1.1rem">Dr. Ananya Verma</h3><div style="font-size:.88rem">MDS Orthodontist &middot; Invisible Aligners</div></div></div>
+   <div class="doc"><div class="avatar" style="background:linear-gradient(135deg,#0284c7,#6366f1)">RK</div><div><h3 style="font-size:1.1rem">Dr. Rohan Kapoor</h3><div style="font-size:.88rem">Endodontist &middot; Micro-Dentistry</div></div></div>
+  </div>
+ </div>
+</section>
+<footer><div class="wrap">AuraSmile Care is a fictional sample landing page concept created by <b>Site &middot; Dhanvesta. Abhishek Kumar</b> (<a href="../index.html">sitebanao.info</a>).</div></footer>
+<script>
+var picked="10:30 AM",btn=document.getElementById("confirmBtn"),ok=document.getElementById("bookOk");
+document.querySelectorAll("#slots .slot").forEach(function(s){
+ s.addEventListener("click",function(){
+  document.querySelectorAll("#slots .slot").forEach(function(x){x.classList.remove("sel")});
+  s.classList.add("sel");picked=s.textContent;btn.textContent="Confirm Demo Slot ("+picked+")";ok.style.display="none";
+ });
+});
+btn.addEventListener("click",function(){ok.style.display="block";ok.textContent="✓ Demo slot selected for "+picked+"! Real client sites send bookings straight to WhatsApp & email."});
+</script>
+</body>
+</html>
