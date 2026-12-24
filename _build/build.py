@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Regenerates every page and sitemap from one template. Run from repo root:  python3 _build/build.py"""
-import json
+import json, html
 
 BASE = "https://sitebanao.info/"
 WA = "919555613854"
@@ -85,32 +85,47 @@ ICO_EXT = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="c
 ICO_DESK = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>'
 ICO_MOB = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>'
 
-def head(file, title, desc, extra=""):
+def head(file, title, desc, extra="", keywords="", og_img="assets/demo-clinic.jpg", og_alt="SiteBanao — Colorful Landing Page Demo by Dhanvista. Abhishek Kumar"):
+    url = f"{BASE}{'' if file=='index.html' else file}"
+    kw = f'<meta name="keywords" content="{keywords}">\n' if keywords else ""
+    lcp = '<link rel="preload" as="image" href="assets/demo-clinic.jpg" fetchpriority="high">\n' if file == "index.html" else ""
     return f'''<!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<meta name="author" content="{BRAND_SUB}">
-<meta name="robots" content="index,follow,max-image-preview:large">
-<link rel="canonical" href="{BASE}{'' if file=='index.html' else file}">
-<meta property="og:url" content="{BASE}{'' if file=='index.html' else file}">
+{kw}<meta name="author" content="{BRAND_SUB}">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="geo.region" content="IN-DL">
+<meta name="geo.placename" content="New Delhi">
+<meta name="geo.position" content="28.6139;77.2090">
+<meta name="ICBM" content="28.6139, 77.2090">
+<link rel="canonical" href="{url}">
+<link rel="alternate" hreflang="en-IN" href="{url}">
+<link rel="alternate" hreflang="x-default" href="{url}">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:locale" content="en_IN">
+<meta property="og:url" content="{url}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{BRAND_MAIN} · {BRAND_SUB}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="{BASE}assets/demo-clinic.jpg">
+<meta property="og:image" content="{BASE}{og_img}">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="{og_alt}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
-<meta name="twitter:image" content="{BASE}assets/demo-clinic.jpg">
+<meta name="twitter:image" content="{BASE}{og_img}">
 <meta name="theme-color" content="#4338ca">
 <link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+{lcp}<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
 {extra}</head>
 <body>
@@ -258,38 +273,79 @@ def frame(url_label, inner):
  <div class="media">{inner}</div>
 </div>'''
 
-def page(file, title, desc, body, extra=""):
-    open(file, "w", encoding="utf-8").write(head(file, title, desc, extra) + header(file) + body + footer())
+def crumbs(name, file):
+    data = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE},
+            {"@type": "ListItem", "position": 2, "name": name, "item": f"{BASE}{file}"},
+        ],
+    }
+    return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>\n'
+
+def page(file, title, desc, body, extra="", keywords="", og_img="assets/demo-clinic.jpg"):
+    open(file, "w", encoding="utf-8").write(head(file, title, desc, extra, keywords, og_img) + header(file) + body + footer())
 
 # ---------------- HOME ----------------
 ld_home = json.dumps({
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
+    "@id": BASE + "#business",
     "name": f"{BRAND_MAIN} — {BRAND_SUB}",
     "alternateName": [BRAND_SUB, "Dhanvista", "SiteBanao", "SiteBanao by Dhanvista"],
     "url": BASE,
     "description": "Colorful, high-converting landing page maker & website studio starting from ₹3,999. Built by Dhanvista. Abhishek Kumar in New Delhi, India.",
-    "image": BASE + "assets/demo-clinic.jpg",
+    "image": [BASE + d["img"] for d in DEMOS],
     "logo": BASE + "assets/logo-large.png",
     "telephone": "+919555613854",
     "email": EMAIL,
     "priceRange": "Landing pages starting from ₹3,999",
-    "founder": {"@type": "Person", "name": "Abhishek Kumar"},
-    "address": {"@type": "PostalAddress", "addressLocality": "New Delhi", "addressCountry": "IN"},
-    "areaServed": ["Delhi", "Gurugram", "Noida", "India"],
+    "currenciesAccepted": "INR",
+    "founder": {"@type": "Person", "name": "Abhishek Kumar", "jobTitle": "Lead Developer & Designer"},
+    "sameAs": ["https://github.com/Dhanvista"],
+    "address": {"@type": "PostalAddress", "addressLocality": "New Delhi", "addressRegion": "Delhi", "addressCountry": "IN"},
+    "geo": {"@type": "GeoCoordinates", "latitude": 28.6139, "longitude": 77.2090},
+    "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+919555613854",
+        "email": EMAIL,
+        "contactType": "sales",
+        "areaServed": "IN",
+        "availableLanguage": ["English", "Hindi"],
+    },
+    "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        "opens": "00:00",
+        "closes": "23:59",
+    },
+    "areaServed": [
+        {"@type": "City", "name": "New Delhi"},
+        {"@type": "City", "name": "Gurugram"},
+        {"@type": "City", "name": "Noida"},
+        {"@type": "Country", "name": "India"},
+    ],
     "hasOfferCatalog": {
         "@type": "OfferCatalog",
         "name": "Landing Page Maker & Development Packages",
-        "itemListElement": [{
-            "@type": "Offer",
-            "name": "Professional Landing Page",
-            "price": "3999",
-            "priceCurrency": "INR",
-            "description": "Custom colorful, responsive landing page starting from ₹3,999.",
-            "priceSpecification": {"@type": "PriceSpecification", "minPrice": 3999, "priceCurrency": "INR"},
-        }],
+        "itemListElement": [
+            {
+                "@type": "Offer",
+                "name": "Professional Landing Page Starter",
+                "price": "3999",
+                "priceCurrency": "INR",
+                "availability": "https://schema.org/InStock",
+                "url": BASE + "services.html#website",
+                "description": "Custom colorful, mobile-first landing page starting from ₹3,999 with WhatsApp & SEO setup.",
+                "priceSpecification": {"@type": "PriceSpecification", "minPrice": 3999, "priceCurrency": "INR"},
+            },
+            {"@type": "Offer", "name": "Multi-Page Website & Online Store", "url": BASE + "services.html#website"},
+            {"@type": "Offer", "name": "Custom Business Software (ERP / CRM / Billing)", "url": BASE + "services.html#software"},
+            {"@type": "Offer", "name": "Android & iOS Mobile App Development", "url": BASE + "services.html#app"},
+        ],
     },
-    "knowsAbout": ["Landing page design", "Website development", "Custom software development", "Android app development", "iOS app development"],
+    "knowsAbout": ["Landing page design", "Best landing page maker India", "Website designer near me", "Website development New Delhi", "Affordable web design Delhi NCR", "Custom software development", "ERP CRM billing software", "Android app development", "iOS app development", "Flutter app developer India", "Business automation", "SEO optimization"],
 }, ensure_ascii=False)
 
 home = f'''<section class="hero">
@@ -321,7 +377,7 @@ home = f'''<section class="hero">
     <figure class="card-3d c-back-r"><img src="assets/demo-cafe.jpg" alt="Cafe sample landing page" width="1280" height="720"></figure>
     <figure class="card-3d c-main">
      <div class="shot-chrome" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="shot-url">sitebanao.info/demos/clinic.html</span></div>
-     <img src="assets/demo-clinic.jpg" alt="AuraSmile dental clinic sample landing page" width="1280" height="720">
+     <img src="assets/demo-clinic.jpg" alt="AuraSmile dental clinic sample landing page by SiteBanao" width="1280" height="720" fetchpriority="high" decoding="async">
     </figure>
     <div class="float-badge fb-1"><span>&#128293; Landing Pages</span><b>From &#8377;3,999</b></div>
     <div class="float-badge fb-2"><span>&#9889; Ready to Convert</span><b>WhatsApp + SEO</b></div>
@@ -474,6 +530,16 @@ home = f'''<section class="hero">
   <button class="btn" type="submit" style="width:100%;margin-top:16px">Continue to Order {ICO_ARROW}</button>
  </form>
 </div></section>
+<section><div class="wrap">
+ <div class="sec-center reveal">
+  <span class="eyebrow">Industries &amp; Locations Served</span>
+  <h2>Best landing page, website, software &amp; app studio in Delhi NCR &amp; India</h2>
+  <p class="lede mute">Looking for a reliable <b>landing page maker</b>, <b>website designer</b>, <b>custom software developer</b> or <b>mobile app developer</b> near you? SiteBanao (Dhanvista. Abhishek Kumar) serves <b>clinics &amp; doctors</b>, <b>D2C stores &amp; garment shops</b>, <b>caf&eacute;s &amp; restaurants</b>, <b>real estate &amp; interiors</b>, <b>coaching institutes</b> and <b>startups</b> across <b>New Delhi</b>, <b>South Delhi</b>, <b>Dwarka</b>, <b>Rohini</b>, <b>Gurugram</b>, <b>Noida</b>, <b>Faridabad</b>, <b>Ghaziabad</b> and all of <b>India</b>.</p>
+ </div>
+ <div class="tools" style="justify-content:center;margin-top:22px">
+  <span>Landing Page Maker (&#8377;3,999+)</span><span>Business Website Design</span><span>Online Store &amp; Ecommerce</span><span>Custom ERP / CRM Software</span><span>Android &amp; iOS Apps</span><span>Delhi &middot; Gurugram &middot; Noida</span><span>Pan-India Remote Delivery</span>
+ </div>
+</div></section>
 ''' + cta()
 
 ld_site = json.dumps({
@@ -482,13 +548,20 @@ ld_site = json.dumps({
     "name": f"{BRAND_MAIN} — {BRAND_SUB}",
     "alternateName": ["Dhanvista", "SiteBanao", BRAND_SUB],
     "url": BASE,
+    "inLanguage": "en-IN",
+    "potentialAction": {
+        "@type": "ContactAction",
+        "target": BASE + "contact.html#brief",
+        "name": "Book a landing page starting from ₹3,999",
+    },
 }, ensure_ascii=False)
 page(
     "index.html",
-    f"{BRAND_MAIN} — {BRAND_SUB} | Colorful Landing Page Maker from ₹3,999",
-    f"{BRAND_MAIN} by {BRAND_SUB}: Professional, colorful, 3D-feel landing pages starting from ₹3,999. Explore 4 live interactive website demos, custom software & mobile apps.",
+    "SiteBanao — Landing Page, Website & App Maker (₹3,999+)",
+    "Professional landing page maker, website designer, custom software & app developer in New Delhi & India. Pages from ₹3,999 by SiteBanao (Dhanvista. Abhishek Kumar).",
     home,
     f'<script type="application/ld+json">{ld_home}</script>\n<script type="application/ld+json">{ld_site}</script>\n',
+    "SiteBanao, Dhanvista, landing page maker near me, best website designer near me, website developer Delhi NCR, landing page 3999, affordable website maker India, app developer near me, software developer New Delhi, ERP CRM developer India, Flutter app developer, custom website design, WhatsApp landing page, ecommerce store maker",
 )
 
 # ---------------- LIVE DEMOS PAGE ----------------
@@ -524,11 +597,27 @@ work = f'''<div class="page-head color-head"><div class="wrap">
 </div></section>
 ''' + cta()
 
+ld_work = json.dumps({
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": f"Live Landing Page Demos | {BRAND_MAIN}",
+    "url": BASE + "work.html",
+    "mainEntity": {
+        "@type": "ItemList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": f"{d['title']} — {d['subtitle']}", "url": BASE + d["live"]}
+            for i, d in enumerate(DEMOS)
+        ],
+    },
+}, ensure_ascii=False)
 page(
     "work.html",
-    f"Live Demos & Screenshots | {BRAND_MAIN} — {BRAND_SUB}",
-    "Test 4 live colorful landing page demos (Clinic, D2C Store, Café, Real Estate) and watch our app + admin dashboard walkthrough.",
+    f"Live Website Demos & Screenshots | {BRAND_MAIN} — {BRAND_SUB}",
+    "Test 4 live colorful landing page demos (Clinic, D2C Store, Café, Real Estate) by SiteBanao & Dhanvista. Abhishek Kumar, plus an app + admin dashboard walkthrough.",
     work,
+    f'<script type="application/ld+json">{ld_work}</script>\n' + crumbs("Live Demos", "work.html"),
+    "landing page demo, website design samples India, dental clinic website demo, D2C store demo, cafe website sample, real estate landing page demo, SiteBanao demos",
+    "assets/demo-store.jpg",
 )
 
 # ---------------- SERVICES / PACKAGES ----------------
@@ -561,11 +650,22 @@ services = f'''<div class="page-head color-head"><div class="wrap"><span class="
     ["Flutter", "React Native"], "mobile app", "app", "Custom quote"
 ) + cta("Not sure which package fits?", "Describe your goal. Abhishek will reply with the cleanest option and honest timeline.")
 
+ld_svc = json.dumps({
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Landing Page, Website, Software & Mobile App Development",
+    "provider": {"@id": BASE + "#business"},
+    "areaServed": "IN",
+    "offers": {"@type": "Offer", "name": "Landing Page Starter", "price": "3999", "priceCurrency": "INR"},
+}, ensure_ascii=False)
 page(
     "services.html",
-    f"Packages & Services | {BRAND_MAIN} — {BRAND_SUB}",
-    "Landing pages starting from ₹3,999, multi-page websites, online stores, custom business software and Android/iOS mobile apps.",
+    f"Packages: Landing Pages from ₹3,999 | {BRAND_MAIN} — {BRAND_SUB}",
+    "Landing pages starting from ₹3,999, multi-page business websites, online stores, custom ERP/CRM software and Android/iOS apps by SiteBanao (Dhanvista. Abhishek Kumar).",
     services,
+    f'<script type="application/ld+json">{ld_svc}</script>\n' + crumbs("Packages", "services.html"),
+    "landing page packages India, ₹3999 website package, website development Delhi, ERP CRM software developer, Flutter app developer India",
+    "assets/demo-realestate.jpg",
 )
 
 # ---------------- PROCESS + FAQ ----------------
@@ -607,12 +707,25 @@ process = f'''<div class="page-head color-head"><div class="wrap"><span class="e
 </div></section>
 '''
 
+ld_howto = json.dumps({
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to launch a landing page with SiteBanao (Dhanvista. Abhishek Kumar)",
+    "step": [
+        {"@type": "HowToStep", "position": 1, "name": "Share your requirement", "text": f"Pick a demo style or send your brief via WhatsApp or {EMAIL}."},
+        {"@type": "HowToStep", "position": 2, "name": "Free call with Abhishek", "text": "Align on goals, target audience and launch date."},
+        {"@type": "HowToStep", "position": 3, "name": "Receive written plan", "text": "Exact scope, timeline and cost shared before any coding."},
+        {"@type": "HowToStep", "position": 4, "name": "Design, preview and launch", "text": "Review the live link, request tweaks and go live with HTTPS."},
+        {"@type": "HowToStep", "position": 5, "name": "Post-launch support", "text": "Bug fixes, SEO guidance, domain and email help."},
+    ],
+}, ensure_ascii=False)
 page(
     "process.html",
-    f"How it works & FAQ | {BRAND_MAIN} — {BRAND_SUB}",
-    "How our ₹3,999+ landing page and custom web/app process works, plus answers to common questions.",
+    f"How It Works & FAQ | {BRAND_MAIN} — {BRAND_SUB}",
+    "See how SiteBanao launches your ₹3,999+ landing page in 5 clear steps, with answers to common pricing, timeline, domain and SEO questions.",
     process,
-    f'<script type="application/ld+json">{ld_faq}</script>\n',
+    f'<script type="application/ld+json">{ld_faq}</script>\n<script type="application/ld+json">{ld_howto}</script>\n' + crumbs("How it works", "process.html"),
+    "website design process, landing page FAQ, SiteBanao process, Dhanvista developer FAQ",
 )
 
 # ---------------- ABOUT ----------------
@@ -642,11 +755,28 @@ about = f'''<div class="page-head color-head"><div class="wrap"><span class="eye
 </div></section>
 ''' + cta()
 
+ld_about = json.dumps({
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "name": f"About {BRAND_MAIN} — {BRAND_SUB}",
+    "url": BASE + "about.html",
+    "mainEntity": {
+        "@type": "Person",
+        "name": "Abhishek Kumar",
+        "jobTitle": "Lead Developer & Web Designer",
+        "worksFor": {"@type": "Organization", "name": f"{BRAND_MAIN} — {BRAND_SUB}", "url": BASE},
+        "telephone": "+919555613854",
+        "email": EMAIL,
+        "address": {"@type": "PostalAddress", "addressLocality": "New Delhi", "addressCountry": "IN"},
+    },
+}, ensure_ascii=False)
 page(
     "about.html",
-    f"About | {BRAND_MAIN} — {BRAND_SUB}",
-    f"Meet {BRAND_SUB} behind {BRAND_MAIN} (sitebanao.info): colorful landing page maker, web, software & mobile app studio in New Delhi.",
+    f"About {BRAND_SUB} | {BRAND_MAIN} New Delhi",
+    f"Meet Abhishek Kumar behind {BRAND_MAIN} & Dhanvista (sitebanao.info): colorful landing page maker, web, software & mobile app studio in New Delhi.",
     about,
+    f'<script type="application/ld+json">{ld_about}</script>\n' + crumbs("About", "about.html"),
+    "Abhishek Kumar developer Delhi, Dhanvista New Delhi, SiteBanao founder, freelance web designer Delhi NCR",
 )
 
 # ---------------- CONTACT / ORDER ----------------
@@ -708,20 +838,44 @@ contact = f'''<div class="page-head color-head" id="brief"><div class="wrap"><sp
 </div></section>
 '''
 
+ld_contact = json.dumps({
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "name": f"Order Your Landing Page | {BRAND_MAIN}",
+    "url": BASE + "contact.html",
+    "mainEntity": {"@id": BASE + "#business"},
+}, ensure_ascii=False)
 page(
     "contact.html",
-    f"Order Your Landing Page | {BRAND_MAIN} — {BRAND_SUB}",
-    f"Order a colorful professional landing page starting from ₹3,999 via WhatsApp or {EMAIL}.",
+    f"Order Landing Page from ₹3,999 | {BRAND_MAIN} — {BRAND_SUB}",
+    f"Order a colorful professional landing page starting from ₹3,999 on WhatsApp (+91 9555613854) or email {EMAIL}. Fast reply within 24 hours.",
     contact,
+    f'<script type="application/ld+json">{ld_contact}</script>\n' + crumbs("Order Now", "contact.html"),
+    "hire landing page designer India, order website Delhi, SiteBanao contact, Dhanvista WhatsApp",
 )
 
-# ---------------- sitemap ----------------
+# ---------------- sitemap (with Google Image Sitemap entries) ----------------
+img_map = {
+    "index.html": DEMOS,
+    "work.html": DEMOS,
+}
+def img_xml(file):
+    entries = img_map.get(file, [])
+    return "".join(
+        f"    <image:image><image:loc>{html.escape(BASE + d['img'])}</image:loc><image:title>{html.escape(d['title'] + ' — ' + d['subtitle'] + ' by ' + BRAND_MAIN)}</image:title></image:image>\n"
+        for d in entries
+    )
+
 all_urls = [(h, "1.0" if h == "index.html" else "0.85") for h, _ in NAV] + [(d["live"], "0.75") for d in DEMOS]
-urls = "".join(
-    f"  <url><loc>{BASE}{'' if h=='index.html' else h}</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>{p}</priority></url>\n"
-    for h, p in all_urls
-)
+urls = ""
+for h, p in all_urls:
+    ix = img_xml(h)
+    loc = f"{BASE}{'' if h=='index.html' else h}"
+    if ix:
+        urls += f"  <url>\n    <loc>{loc}</loc>\n    <lastmod>2026-12-24</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>{p}</priority>\n{ix}  </url>\n"
+    else:
+        urls += f"  <url><loc>{loc}</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>{p}</priority></url>\n"
 open("sitemap.xml", "w", encoding="utf-8").write(
-    f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n'
+    f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n{urls}</urlset>\n'
 )
 print("built", [h for h, _ in NAV], "+ demos:", [d["live"] for d in DEMOS])
