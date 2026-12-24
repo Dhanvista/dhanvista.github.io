@@ -2,7 +2,7 @@
 """Regenerates every page from one template. Run from the repo root:  python3 _build/build.py"""
 import json, os
 
-BASE = "https://dhanvista.github.io/"
+BASE = "https://sitebanao.info/"
 WA = "919555613854"
 WA_HI = "https://wa.me/%s?text=Hi%%20Abhishek%%2C%%20I%%20want%%20to%%20discuss%%20a%%20project." % WA
 
