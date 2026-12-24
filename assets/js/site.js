@@ -1,11 +1,11 @@
-/* Site · Dhanvesta. Abhishek Kumar — 3D tilt, live previewer, lightbox, filters, forms & assistant */
+/* SiteBanao · Dhanvista. Abhishek Kumar — 3D tilt, live previewer, lightbox, filters, forms & assistant */
 (function(){
 "use strict";
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 var WA="919555613854",PHONE="+91 9555613854",EMAIL="contact@sitebanao.info";
 var reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
 var waLink=function(t){return "https://wa.me/"+WA+(t?"?text="+encodeURIComponent(t):"")};
-var mailLink=function(sub,body){return "mailto:"+EMAIL+"?subject="+encodeURIComponent(sub||"Landing page requirement — Site · Dhanvesta. Abhishek Kumar")+(body?"&body="+encodeURIComponent(body):"")};
+var mailLink=function(sub,body){return "mailto:"+EMAIL+"?subject="+encodeURIComponent(sub||"Landing page requirement — SiteBanao · Dhanvista. Abhishek Kumar")+(body?"&body="+encodeURIComponent(body):"")};
 
 /* year + sticky header shadow + mobile menu */
 var yr=$("#yr");if(yr)yr.textContent=new Date().getFullYear();
@@ -184,7 +184,7 @@ if(f){
       st.scrollIntoView({block:"center",behavior:"smooth"});return null;
     }
     var feats=$$("input[name=ft]:checked",f).map(function(i){return i.value});
-    var lines=["Hello Abhishek! New requirement from Site · Dhanvesta. Abhishek Kumar:","",
+    var lines=["Hello Abhishek! New requirement from SiteBanao · Dhanvista. Abhishek Kumar:","",
       "Name: "+n.value.trim(),"Phone: "+ph.value.trim()];
     if(em.value.trim())lines.push("Email: "+em.value.trim());
     if($("#rb").value.trim())lines.push("Business: "+$("#rb").value.trim());
@@ -218,8 +218,8 @@ if(f){
 /* assistant chatbot */
 var KB=[
  {id:"greet",k:/\b(hi|hii+|hello|hey|namaste|namaskar|good (morning|evening|afternoon))\b/,
-  en:"Hi! I'm the Site assistant (Dhanvesta. Abhishek Kumar). Ask me about our ₹3,999+ landing pages, live demos, packages, or how to order!",
-  hi:"Namaste! Main Site (Dhanvesta. Abhishek Kumar) ka assistant hoon. ₹3,999+ landing pages, live demos, packages ya order karne ke baare mein poochiye!"},
+  en:"Hi! I'm the SiteBanao assistant (Dhanvista. Abhishek Kumar). Ask me about our ₹3,999+ landing pages, live demos, packages, or how to order!",
+  hi:"Namaste! Main SiteBanao (Dhanvista. Abhishek Kumar) ka assistant hoon. ₹3,999+ landing pages, live demos, packages ya order karne ke baare mein poochiye!"},
  {id:"price",k:/(\b(price|pricing|cost|charge|fee|rate|budget|quote|how much|kitna|paisa|kharcha|rupee|amount|kimat|daam|3999|3,999)\b|₹)/,
   en:"Colorful, custom landing pages start from ₹3,999 (one-time build). Multi-page sites, online stores, software & mobile apps are quoted transparently after reviewing your brief.",
   hi:"Colorful custom landing page ₹3,999 se start hota hai. Multi-page website, store, software aur mobile app ka exact quote aapki requirement dekhkar bataya jaata hai.",
@@ -228,9 +228,9 @@ var KB=[
   en:"We have 4 colorful interactive demo websites you can click and test right now: AuraSmile Clinic, VerveThreads D2C Store, Masala & Roast Café, and SkylineNest Real Estate!",
   hi:"Hamare paas 4 live interactive demo websites hain jinhe aap abhi click karke test kar sakte hain: Clinic, D2C Store, Café aur Real Estate!",
   links:[["Explore Live Demos","work.html"]]},
- {id:"brand",k:/(sitebanao|dhanvesta|dhanvista|abhishek|who|owner|founder|about|kaun)/,
-  en:"Site is our landing page maker studio run by Dhanvesta. Abhishek Kumar in New Delhi (sitebanao.info). You talk directly to the developer.",
-  hi:"Site hamara landing page maker studio hai — Dhanvesta. Abhishek Kumar (New Delhi, sitebanao.info). Seedha developer se baat hoti hai.",
+ {id:"brand",k:/(sitebanao|dhanvista|abhishek|who|owner|founder|about|kaun)/,
+  en:"SiteBanao is our landing page maker brand run by Dhanvista. Abhishek Kumar in New Delhi (sitebanao.info). You talk directly to the developer.",
+  hi:"SiteBanao hamara landing page maker brand hai — Dhanvista. Abhishek Kumar (New Delhi, sitebanao.info). Seedha developer se baat hoti hai.",
   links:[["About","about.html"]]},
  {id:"services",k:/(service|package|offer|website|landing|software|erp|crm|app|android|ios|flutter|kya banate)/,
   en:"We specialize in colorful Landing Pages (from ₹3,999), plus Multi-Page Websites & Stores, Custom Business Software (ERP/CRM/Billing), and Android/iOS Mobile Apps.",
@@ -268,8 +268,8 @@ var btn=document.createElement("button");
 btn.id="chatBtn";btn.type="button";btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-controls","chat");
 btn.innerHTML='<span class="dot" aria-hidden="true"></span><span>Ask a question</span>';
 var box=document.createElement("div");
-box.id="chat";box.setAttribute("role","dialog");box.setAttribute("aria-label","Site assistant");
-box.innerHTML='<div class="chat-head"><div><b>Site &middot; Dhanvesta. Abhishek Kumar</b><small>Landing Pages from &#8377;3,999 &middot; Ask in English or Hinglish</small></div><button type="button" id="chatX" aria-label="Close chat">&#10005;</button></div>'+
+box.id="chat";box.setAttribute("role","dialog");box.setAttribute("aria-label","SiteBanao assistant");
+box.innerHTML='<div class="chat-head"><div><b>SiteBanao &middot; Dhanvista. Abhishek Kumar</b><small>Landing Pages from &#8377;3,999 &middot; Ask in English or Hinglish</small></div><button type="button" id="chatX" aria-label="Close chat">&#10005;</button></div>'+
  '<div id="msgs" role="log" aria-live="polite"></div><div class="quick" id="quick"></div>'+
  '<form class="chat-form" id="chatForm" autocomplete="off"><input type="text" id="chatIn" placeholder="Ask about ₹3,999+ pages or demos" aria-label="Your question" maxlength="200"><button type="submit">Send</button></form>';
 document.body.appendChild(box);document.body.appendChild(btn);
@@ -293,7 +293,7 @@ QUICK.forEach(function(q){
 });
 function openChat(){
   box.classList.add("open");btn.setAttribute("aria-expanded","true");
-  if(!started){started=true;addMsg("bot","Hi! Welcome to Site · Dhanvesta. Abhishek Kumar.\nLanding pages start from ₹3,999! Want to see live demos or book yours?")}
+  if(!started){started=true;addMsg("bot","Hi! Welcome to SiteBanao · Dhanvista. Abhishek Kumar.\nLanding pages start from ₹3,999! Want to see live demos or book yours?")}
   setTimeout(function(){input.focus()},50);
 }
 function closeChat(){box.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.focus()}
