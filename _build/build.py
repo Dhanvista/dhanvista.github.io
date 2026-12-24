@@ -1,21 +1,75 @@
 #!/usr/bin/env python3
-"""Regenerates every page from one template. Run from the repo root:  python3 _build/build.py"""
-import json, os
+"""Regenerates every page and sitemap from one template. Run from repo root:  python3 _build/build.py"""
+import json
 
 BASE = "https://sitebanao.info/"
 WA = "919555613854"
 PHONE = "+91 9555613854"
 EMAIL = "contact@sitebanao.info"
-WA_HI = "https://wa.me/%s?text=Hi%%20Abhishek%%2C%%20I%%20want%%20to%%20discuss%%20a%%20project%%20(via%%20SiteBanao)." % WA
-MAIL_HI = "mailto:%s?subject=Project%%20requirement%%20for%%20Dhanvista" % EMAIL
+BRAND_MAIN = "Site"
+BRAND_SUB = "Dhanvesta. Abhishek Kumar"
+WA_HI = "https://wa.me/%s?text=Hi%%20Abhishek%%2C%%20I%%20want%%20a%%20landing%%20page%%20from%%20Site%%20(Dhanvesta.%%20Abhishek%%20Kumar)." % WA
+WA_3999 = f"https://wa.me/{WA}?text=Hi%20Abhishek%2C%20I%20want%20to%20book%20a%20professional%20landing%20page%20starting%20from%20%E2%82%B93%2C999."
+MAIL_HI = "mailto:%s?subject=Landing%%20page%%20requirement%%20for%%20Site%%20-%%20Dhanvesta.%%20Abhishek%%20Kumar" % EMAIL
 
 NAV = [
     ("index.html", "Home"),
-    ("services.html", "Services"),
-    ("work.html", "Demo"),
+    ("work.html", "Live Demos"),
+    ("services.html", "Packages"),
     ("process.html", "How it works"),
     ("about.html", "About"),
-    ("contact.html", "Share requirement"),
+    ("contact.html", "Order Now"),
+]
+
+DEMOS = [
+    {
+        "id": "clinic",
+        "cat": "healthcare",
+        "label": "Healthcare",
+        "title": "AuraSmile Care",
+        "subtitle": "Dental & Clinic Landing Page",
+        "desc": "Trust-first hero, interactive slot booking picker, specialist cards & WhatsApp appointment flow.",
+        "img": "assets/demo-clinic.jpg",
+        "live": "demos/clinic.html",
+        "accent": "teal",
+        "tag": "Slot Booking Demo",
+    },
+    {
+        "id": "store",
+        "cat": "ecommerce",
+        "label": "Ecommerce",
+        "title": "VerveThreads",
+        "subtitle": "D2C Fashion & Sneaker Store",
+        "desc": "Bold editorial drop hero, interactive category filters, live shopping bag counter & quick-add cards.",
+        "img": "assets/demo-store.jpg",
+        "live": "demos/store.html",
+        "accent": "coral",
+        "tag": "Live Bag Demo",
+    },
+    {
+        "id": "cafe",
+        "cat": "food",
+        "label": "Food & Café",
+        "title": "Masala & Roast",
+        "subtitle": "Artisan Café & Kitchen",
+        "desc": "Warm appetizing showcase, interactive menu tabs, featured specials & table reservation action.",
+        "img": "assets/demo-cafe.jpg",
+        "live": "demos/cafe.html",
+        "accent": "amber",
+        "tag": "Menu Tabs Demo",
+    },
+    {
+        "id": "realestate",
+        "cat": "realestate",
+        "label": "Real Estate",
+        "title": "SkylineNest",
+        "subtitle": "Luxury Homes & Interiors",
+        "desc": "Premium ivory-sapphire-gold showcase, city switcher, property highlights & brochure lead capture.",
+        "img": "assets/demo-realestate.jpg",
+        "live": "demos/realestate.html",
+        "accent": "blue",
+        "tag": "City Switcher Demo",
+    },
 ]
 
 # Crisp inline SVG icons (zero external dependencies)
@@ -24,11 +78,12 @@ ICO_MAIL = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="
 ICO_WEB = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>'
 ICO_SW = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><path d="M13 17h8M17 13v8"/></svg>'
 ICO_APP = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>'
-ICO_USER = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>'
-ICO_CODE = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/></svg>'
-ICO_PIN = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>'
-ICO_ARROW = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>'
+ICO_ARROW = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>'
 ICO_SPARK = '<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="m12 2 2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2Z"/></svg>'
+ICO_ZOOM = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg>'
+ICO_EXT = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5M10 14 19 5M19 14v5H5V5h5"/></svg>'
+ICO_DESK = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>'
+ICO_MOB = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>'
 
 def head(file, title, desc, extra=""):
     return f'''<!DOCTYPE html>
@@ -38,28 +93,34 @@ def head(file, title, desc, extra=""):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<meta name="author" content="Abhishek Kumar, Dhanvista">
+<meta name="author" content="{BRAND_SUB}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="{BASE}{'' if file=='index.html' else file}">
 <meta property="og:url" content="{BASE}{'' if file=='index.html' else file}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Dhanvista · SiteBanao">
+<meta property="og:site_name" content="{BRAND_MAIN} · {BRAND_SUB}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="{BASE}assets/hero-poster.jpg">
+<meta property="og:image" content="{BASE}assets/demo-clinic.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
-<meta name="twitter:image" content="{BASE}assets/hero-poster.jpg">
-<meta name="theme-color" content="#ffffff">
+<meta name="twitter:image" content="{BASE}assets/demo-clinic.jpg">
+<meta name="theme-color" content="#4338ca">
 <link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
 {extra}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="announce">
+ <div class="wrap announce-row">
+  <span>{ICO_SPARK} <b>Grand Launch Offer:</b> Custom Landing Pages starting from <strong>&#8377;3,999</strong> &middot; 4 Live Interactive Demos</span>
+  <a href="contact.html?service=website&amp;note=I%20want%20the%20%E2%82%B93%2C999%20launch%20landing%20page%20offer.#brief">Claim Offer &rarr;</a>
+ </div>
+</div>
 '''
 
 def header(file):
@@ -69,12 +130,12 @@ def header(file):
     )
     return f'''<header class="top" id="topHdr">
  <div class="wrap"><div class="bar">
-  <a class="brand" href="index.html">
-   <img src="assets/logo.png" alt="Dhanvista logo" width="40" height="40">
-   <span>Dhanvista<small>by Abhishek Kumar &middot; <em>SiteBanao</em></small></span>
+  <a class="brand" href="index.html" aria-label="{BRAND_MAIN} {BRAND_SUB}">
+   <img src="assets/logo.png" alt="Logo" width="42" height="42">
+   <span class="brand-txt"><strong class="brand-big">{BRAND_MAIN}</strong><small>{BRAND_SUB}</small></span>
   </a>
   <nav class="main" aria-label="Main">{links}</nav>
-  <a class="btn sm hdr-cta" href="{WA_HI}" target="_blank" rel="noopener">{ICO_WA}<span>WhatsApp</span></a>
+  <a class="btn sm hdr-cta" href="{WA_3999}" target="_blank" rel="noopener">{ICO_WA}<span>Book &#8377;3,999+</span></a>
   <button class="menu" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">&#9776;</button>
  </div></div>
  <div id="drawer">{links}<a class="drawer-mail" href="{MAIL_HI}">{ICO_MAIL} {EMAIL}</a></div>
@@ -84,48 +145,115 @@ def header(file):
 
 def footer():
     return f'''</main>
-<div class="dock"><a class="btn alt sm" href="tel:+919555613854">Call now</a><a class="btn sm" href="{WA_HI}" target="_blank" rel="noopener">{ICO_WA}<span>WhatsApp</span></a></div>
+<div class="dock"><a class="btn alt sm" href="tel:+919555613854">Call now</a><a class="btn sm" href="{WA_3999}" target="_blank" rel="noopener">{ICO_WA}<span>WhatsApp</span></a></div>
 <footer>
  <div class="wrap">
   <div class="cols">
    <div>
-    <a class="brand foot-brand" href="index.html"><img src="assets/logo.png" alt="" width="36" height="36"><span>Dhanvista<small>by Abhishek Kumar</small></span></a>
-    <p class="mute" style="font-size:.95rem;max-width:36ch;margin-top:12px">Websites, business software and mobile apps crafted in New Delhi for businesses in Delhi NCR and across India.</p>
-    <div class="mkt-pill">{ICO_SPARK}<span>Marketed by <b>SiteBanao</b> &middot; sitebanao.info</span></div>
+    <a class="brand foot-brand" href="index.html">
+     <img src="assets/logo.png" alt="" width="40" height="40">
+     <span class="brand-txt"><strong class="brand-big">{BRAND_MAIN}</strong><small>{BRAND_SUB}</small></span>
+    </a>
+    <p class="foot-desc">Colorful, high-converting landing pages, websites, custom business software &amp; mobile apps built in New Delhi for ambitious brands across India.</p>
+    <div class="mkt-pill">{ICO_SPARK}<span><b>sitebanao.info</b> &middot; Landing Pages from &#8377;3,999</span></div>
    </div>
    <div><h4>Pages</h4>{"".join(f'<a href="{h}">{t}</a>' for h,t in NAV)}</div>
-   <div><h4>Services</h4><a href="services.html#website">Websites &amp; Stores</a><a href="services.html#software">Business Software</a><a href="services.html#app">Mobile Apps</a><a href="work.html">Watch Demo</a></div>
+   <div><h4>Live Demos</h4><a href="demos/clinic.html" target="_blank" rel="noopener">AuraSmile Clinic</a><a href="demos/store.html" target="_blank" rel="noopener">VerveThreads Store</a><a href="demos/cafe.html" target="_blank" rel="noopener">Masala &amp; Roast Caf&eacute;</a><a href="demos/realestate.html" target="_blank" rel="noopener">SkylineNest Homes</a></div>
    <div>
     <h4>Talk to Abhishek</h4>
     <a href="tel:+919555613854">{PHONE}</a>
     <a href="{MAIL_HI}">{EMAIL}</a>
     <a href="{WA_HI}" target="_blank" rel="noopener">WhatsApp chat</a>
-    <span class="mute" style="display:block;font-size:.94rem;padding:4px 0">New Delhi, India</span>
+    <span class="foot-loc">New Delhi, India</span>
    </div>
   </div>
   <div class="fine">
-   <span>&copy; <span id="yr">2026</span> Dhanvista &middot; Marketed by SiteBanao (sitebanao.info). All rights reserved.</span>
-   <span>Landing pages start from &#8377;3,999. Custom projects are quoted after reviewing your requirement.</span>
+   <span>&copy; <span id="yr">2026</span> <b>{BRAND_MAIN}</b> &middot; {BRAND_SUB}. All rights reserved.</span>
+   <span>Demo concepts shown are sample designs. Landing pages start from &#8377;3,999.</span>
   </div>
  </div>
 </footer>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview" hidden>
+ <button class="lb-close" id="lbClose" type="button" aria-label="Close preview">&#10005;</button>
+ <div class="lb-inner">
+  <img id="lbImg" src="" alt="">
+  <div class="lb-bar"><span id="lbTitle"></span><a class="btn sm gold" id="lbLive" href="#" target="_blank" rel="noopener">Open Live Demo {ICO_EXT}</a></div>
+ </div>
+</div>
 <script src="assets/js/site.js" defer></script>
 </body>
 </html>
 '''
 
-def cta(h="Have something in mind? Let's plan it properly.", p="Share your requirement first. Abhishek reviews it personally and shares the timeline and cost in writing."):
-    return f'''<section class="cta"><div class="wrap">
- <div><span class="cta-eyebrow">{ICO_SPARK} Dhanvista &middot; SiteBanao</span><h2>{h}</h2><p>{p}</p></div>
+def cta(h="Ready to launch a page that makes visitors act?", p="Book your professional landing page starting from ₹3,999 — or share any custom website, software or app idea for a fast quote."):
+    return f'''<section class="cta"><div class="wrap cta-wrap">
+ <div><span class="cta-eyebrow">{ICO_SPARK} {BRAND_MAIN} &middot; {BRAND_SUB}</span><h2>{h}</h2><p>{p}</p></div>
  <div class="cta-actions">
-  <a class="btn gold" href="contact.html#brief">Share your requirement {ICO_ARROW}</a>
-  <a class="btn ghost" href="{WA_HI}" target="_blank" rel="noopener">{ICO_WA}<span>WhatsApp</span></a>
+  <a class="btn gold" href="contact.html?service=website&amp;note=I%20want%20to%20launch%20a%20landing%20page%20starting%20from%20%E2%82%B93%2C999.#brief">Launch from &#8377;3,999 {ICO_ARROW}</a>
+  <a class="btn ghost" href="{WA_3999}" target="_blank" rel="noopener">{ICO_WA}<span>WhatsApp Now</span></a>
  </div>
 </div></section>
 '''
 
+def demo_cards_html():
+    out = []
+    for i, d in enumerate(DEMOS):
+        delay = f' style="--d:{i*70}ms"'
+        order_url = f"contact.html?service=website&amp;note=I%20liked%20the%20{d['title'].replace(' ', '%20').replace('&', '%26')}%20({d['label'].replace(' ', '%20')})%20demo%20and%20want%20a%20landing%20page%20from%20%E2%82%B93%2C999.#brief"
+        out.append(f'''<article class="shot-card tilt-card reveal" data-cat="{d['cat']}"{delay}>
+ <div class="shot-glare" aria-hidden="true"></div>
+ <div class="shot-chrome" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="shot-url">{d['live']}</span><span class="demo-chip">Demo Concept</span></div>
+ <div class="shot-img-wrap">
+  <img src="{d['img']}" alt="{d['title']} — {d['subtitle']} sample landing page screenshot" loading="lazy" width="1280" height="720">
+  <div class="shot-overlay">
+   <button class="ov-btn" type="button" data-zoom="{d['img']}" data-title="{d['title']} — {d['subtitle']}" data-live="{d['live']}">{ICO_ZOOM}<span>Zoom</span></button>
+   <a class="ov-btn primary" href="{d['live']}" target="_blank" rel="noopener">{ICO_EXT}<span>Live Demo</span></a>
+  </div>
+ </div>
+ <div class="shot-body">
+  <div class="shot-meta"><span class="ind-tag t-{d['accent']}">{d['label']}</span><span class="feat-mini">{d['tag']}</span></div>
+  <h3>{d['title']}</h3>
+  <p>{d['desc']}</p>
+  <div class="shot-actions">
+   <a class="btn sm" href="{d['live']}" target="_blank" rel="noopener">Try Live Demo {ICO_EXT}</a>
+   <a class="btn alt sm" href="{order_url}">Want this?</a>
+  </div>
+ </div>
+</article>''')
+    return "\n".join(out)
+
+def live_previewer_html():
+    tabs = "".join(
+        f'<button type="button" class="pv-tab{" act" if i==0 else ""}" data-src="{d["live"]}" data-url="sitebanao.info/{d["live"]}" data-title="{d["title"]}">{d["title"]}<small>{d["label"]}</small></button>'
+        for i, d in enumerate(DEMOS)
+    )
+    first = DEMOS[0]
+    return f'''<div class="pv-shell reveal">
+ <div class="pv-top">
+  <div class="pv-tabs" role="tablist" aria-label="Choose a live demo website">{tabs}</div>
+  <div class="pv-modes" role="group" aria-label="Switch viewport size">
+   <button type="button" class="mode-btn act" data-mode="desk">{ICO_DESK}<span>Desktop</span></button>
+   <button type="button" class="mode-btn" data-mode="mob">{ICO_MOB}<span>Mobile 3D</span></button>
+  </div>
+ </div>
+ <div class="pv-stage desk" id="pvStage">
+  <div class="pv-device">
+   <div class="pv-chrome" aria-hidden="true">
+    <span class="dots"><i></i><i></i><i></i></span>
+    <span class="pv-addr" id="pvAddr">sitebanao.info/{first['live']}</span>
+    <a class="pv-ext" id="pvExt" href="{first['live']}" target="_blank" rel="noopener">Full screen {ICO_EXT}</a>
+   </div>
+   <iframe id="pvFrame" src="{first['live']}" title="Interactive live demo website preview" loading="lazy"></iframe>
+  </div>
+ </div>
+ <div class="pv-foot">
+  <span>&#10024; <b>Click inside the preview!</b> These are real working demo pages &mdash; tap slots, filter products, switch menu tabs &amp; book demos.</span>
+  <a class="btn sm gold" href="contact.html?service=website&amp;note=I%20tested%20the%20live%20demos%20and%20want%20my%20own%20landing%20page%20from%20%E2%82%B93%2C999.#brief">Order Your Page {ICO_ARROW}</a>
+ </div>
+</div>'''
+
 def frame(url_label, inner):
-    return f'''<div class="screen">
+    return f'''<div class="screen tilt-soft">
  <div class="chrome" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="addr">{url_label}</span></div>
  <div class="media">{inner}</div>
 </div>'''
@@ -137,254 +265,277 @@ def page(file, title, desc, body, extra=""):
 ld_home = json.dumps({
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
-    "name": "Dhanvista",
-    "alternateName": ["Dhanvista by Abhishek Kumar", "SiteBanao", "Dhanvista x SiteBanao"],
+    "name": f"{BRAND_MAIN} — {BRAND_SUB}",
+    "alternateName": [BRAND_SUB, "Dhanvista", "SiteBanao", "Site by Dhanvesta"],
     "url": BASE,
-    "description": "Dhanvista builds websites, custom business software and mobile apps in New Delhi, India. Marketed by SiteBanao (sitebanao.info).",
-    "image": BASE + "assets/hero-poster.jpg",
+    "description": "Colorful, high-converting landing page maker & website studio starting from ₹3,999. Built by Dhanvesta. Abhishek Kumar in New Delhi, India.",
+    "image": BASE + "assets/demo-clinic.jpg",
     "logo": BASE + "assets/logo-large.png",
     "telephone": "+919555613854",
     "email": EMAIL,
     "priceRange": "Landing pages starting from ₹3,999",
     "founder": {"@type": "Person", "name": "Abhishek Kumar"},
-    "brand": {"@type": "Brand", "name": "Dhanvista"},
     "address": {"@type": "PostalAddress", "addressLocality": "New Delhi", "addressCountry": "IN"},
     "areaServed": ["Delhi", "Gurugram", "Noida", "India"],
     "hasOfferCatalog": {
         "@type": "OfferCatalog",
-        "name": "Dhanvista Services",
-        "itemListElement": [
-            {
-                "@type": "Offer",
-                "name": "Professional Landing Page",
-                "price": "3999",
-                "priceCurrency": "INR",
-                "description": "Custom responsive landing page starting from ₹3,999, built by Dhanvista and marketed via SiteBanao.",
-                "priceSpecification": {
-                    "@type": "PriceSpecification",
-                    "minPrice": 3999,
-                    "priceCurrency": "INR",
-                },
-            }
-        ],
+        "name": "Landing Page Maker & Development Packages",
+        "itemListElement": [{
+            "@type": "Offer",
+            "name": "Professional Landing Page",
+            "price": "3999",
+            "priceCurrency": "INR",
+            "description": "Custom colorful, responsive landing page starting from ₹3,999.",
+            "priceSpecification": {"@type": "PriceSpecification", "minPrice": 3999, "priceCurrency": "INR"},
+        }],
     },
-    "knowsAbout": [
-        "Website development",
-        "Custom software development",
-        "Android app development",
-        "iOS app development",
-        "Business automation",
-    ],
+    "knowsAbout": ["Landing page design", "Website development", "Custom software development", "Android app development", "iOS app development"],
 }, ensure_ascii=False)
 
-home = f'''<section class="hero"><div class="wrap grid">
- <div class="hero-copy">
-  <div class="status-pill"><span class="pulse" aria-hidden="true"></span><span><b>Dhanvista</b> &middot; Marketed by <b>SiteBanao</b></span></div>
-  <h1>Tell me what you need built. <span class="hl">I'll come back with the time and the cost.</span></h1>
-  <p class="lede">Dhanvista is Abhishek Kumar, a developer in New Delhi who builds fast websites, custom business software and mobile apps. Marketed online through SiteBanao &mdash; you share the requirement first, and get a clear plan before any code is written.</p>
-  <div class="hero-actions">
-   <a class="btn" href="contact.html?service=website&amp;note=I%20want%20a%20professional%20landing%20page%20(starting%20from%20%E2%82%B93%2C999).#brief">Start from &#8377;3,999 {ICO_ARROW}</a>
-   <a class="btn alt" href="work.html">Watch demo</a>
+home = f'''<section class="hero">
+ <div class="orb o1" aria-hidden="true"></div>
+ <div class="orb o2" aria-hidden="true"></div>
+ <div class="orb o3" aria-hidden="true"></div>
+ <div class="wrap hero-grid">
+  <div class="hero-copy">
+   <div class="hero-lockup">
+    <span class="big-site">{BRAND_MAIN}</span>
+    <span class="lockup-meta"><b>{BRAND_SUB}</b><small><span class="pulse" aria-hidden="true"></span> Landing Page Maker Studio &middot; New Delhi</small></span>
+   </div>
+   <h1>Turn Every Visitor Into a <span class="grad-txt">Paying Customer</span></h1>
+   <p class="lede">We specialize in <b>high-converting, colorful, mobile-first landing pages</b> built to impress at first glance &mdash; launching from <b>&#8377;3,999</b>. Preview real interactive demos below, pick your vibe, and launch with Abhishek directly.</p>
+   <div class="hero-actions">
+    <a class="btn xl" href="contact.html?service=website&amp;note=I%20want%20a%20professional%20landing%20page%20starting%20from%20%E2%82%B93%2C999.#brief">Get Your Page &middot; &#8377;3,999+ {ICO_ARROW}</a>
+    <a class="btn alt xl" href="#live-demo">Try Live 3D Demos</a>
+   </div>
+   <div class="hero-trust">
+    <div><strong>&#8377;3,999</strong><span>Starting price</span></div>
+    <div><strong>4 Demos</strong><span>Click &amp; test live</span></div>
+    <div><strong>100%</strong><span>Mobile &amp; SEO ready</span></div>
+    <div><strong>Direct</strong><span>No middlemen</span></div>
+   </div>
   </div>
-  <div class="hero-note">Professional landing pages <b>starting from &#8377;3,999</b> &middot; Custom software &amp; apps quoted after review</div>
-  <div class="facts">
-   <div class="fact"><span class="fi">{ICO_USER}</span><div><b>Direct</b>Talk to Abhishek</div></div>
-   <div class="fact"><span class="fi">{ICO_CODE}</span><div><b>Custom</b>Built for your goal</div></div>
-   <div class="fact"><span class="fi">{ICO_PIN}</span><div><b>New Delhi</b>Serving all India</div></div>
+  <div class="stage-3d" id="stage3d" aria-label="3D layered landing page showcase">
+   <div class="stack-3d" id="stack3d">
+    <figure class="card-3d c-back-l"><img src="assets/demo-realestate.jpg" alt="Real estate sample landing page" width="1280" height="720"></figure>
+    <figure class="card-3d c-back-r"><img src="assets/demo-cafe.jpg" alt="Cafe sample landing page" width="1280" height="720"></figure>
+    <figure class="card-3d c-main">
+     <div class="shot-chrome" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="shot-url">sitebanao.info/demos/clinic.html</span></div>
+     <img src="assets/demo-clinic.jpg" alt="AuraSmile dental clinic sample landing page" width="1280" height="720">
+    </figure>
+    <div class="float-badge fb-1"><span>&#128293; Landing Pages</span><b>From &#8377;3,999</b></div>
+    <div class="float-badge fb-2"><span>&#9889; Ready to Convert</span><b>WhatsApp + SEO</b></div>
+    <div class="float-badge fb-3"><img src="assets/demo-store.jpg" alt="" width="48" height="27"><div><span>D2C Store Demo</span><b>Live Preview</b></div></div>
+   </div>
   </div>
  </div>
- <form class="sheet brief" id="quickBrief">
-  <div class="sheet-top">
-   <h2>Start your requirement</h2>
-   <span class="mini-tag">Free call</span>
-  </div>
-  <p class="mute">Takes under a minute. Add full details on the next step.</p>
-  <div class="chips" role="radiogroup" aria-label="What do you need?">
-   <label class="chip"><input type="radio" name="qs" value="website" checked><span>Website</span></label>
-   <label class="chip"><input type="radio" name="qs" value="software"><span>Business software</span></label>
-   <label class="chip"><input type="radio" name="qs" value="app"><span>Mobile app</span></label>
-   <label class="chip"><input type="radio" name="qs" value="unsure"><span>Not sure yet</span></label>
-  </div>
-  <label class="l" for="qnote">What should it do?</label>
-  <textarea id="qnote" rows="4" placeholder="Example: I run a garment shop in Lajpat Nagar. I want customers to browse my catalogue and order on WhatsApp."></textarea>
-  <button class="btn" type="submit" style="width:100%;margin-top:16px">Continue with this brief {ICO_ARROW}</button>
-  <p class="hint">Landing pages start from <b>&#8377;3,999</b>. Final cost and timeline depend on your scope &mdash; Abhishek confirms everything after reading your brief.</p>
- </form>
-</div></section>
+</section>
 
-<div class="ribbon" aria-label="Highlights">
- <div class="wrap ribbon-row">
-  <span><b>Brand:</b> Dhanvista</span>
-  <span class="sep" aria-hidden="true"></span>
-  <span><b>Marketing:</b> SiteBanao (sitebanao.info)</span>
-  <span class="sep" aria-hidden="true"></span>
-  <span><b>Landing pages:</b> From &#8377;3,999</span>
-  <span class="sep" aria-hidden="true"></span>
-  <span>Mobile-first &amp; SEO ready</span>
-  <span class="sep" aria-hidden="true"></span>
-  <span>Written scope before build</span>
+<div class="marquee-wrap" aria-label="Capabilities">
+ <div class="marquee-track">
+  <span>&#10022; Dedicated Landing Page Maker</span><span>&#10022; Starting from &#8377;3,999</span><span>&#10022; 3D Modern Visual Polish</span><span>&#10022; Instant WhatsApp Lead Capture</span><span>&#10022; Mobile-First Responsive UI</span><span>&#10022; Google SEO &amp; Search Console Ready</span><span>&#10022; {BRAND_MAIN} &middot; {BRAND_SUB}</span>
+  <span>&#10022; Dedicated Landing Page Maker</span><span>&#10022; Starting from &#8377;3,999</span><span>&#10022; 3D Modern Visual Polish</span><span>&#10022; Instant WhatsApp Lead Capture</span><span>&#10022; Mobile-First Responsive UI</span><span>&#10022; Google SEO &amp; Search Console Ready</span><span>&#10022; {BRAND_MAIN} &middot; {BRAND_SUB}</span>
  </div>
 </div>
 
+<section id="showcase" class="sec-color"><div class="wrap">
+ <div class="sec-center reveal">
+  <span class="eyebrow pink">Portfolio Concept Screenshots</span>
+  <h2>See what your landing page <span class="grad-txt-2">can look like</span></h2>
+  <p class="lede mute">Explore 4 colorful, industry-ready demo concepts crafted to show our design quality. Every card opens a zoomed screenshot <b>and</b> a real clickable live demo website.</p>
+  <div class="filter-bar" id="shotFilters" role="tablist" aria-label="Filter demo categories">
+   <button type="button" class="flt act" data-filter="all">All Demos (4)</button>
+   <button type="button" class="flt" data-filter="healthcare">Healthcare</button>
+   <button type="button" class="flt" data-filter="ecommerce">Ecommerce</button>
+   <button type="button" class="flt" data-filter="food">Food &amp; Caf&eacute;</button>
+   <button type="button" class="flt" data-filter="realestate">Real Estate</button>
+  </div>
+ </div>
+ <div class="shot-grid" id="shotGrid">{demo_cards_html()}</div>
+ <p class="demo-disclaimer">Note: AuraSmile, VerveThreads, Masala &amp; Roast, and SkylineNest are fictional sample demo concepts built to demonstrate our visual and interactive quality.</p>
+</div></section>
+
+<section id="live-demo" class="tint"><div class="wrap">
+ <div class="sec-center reveal">
+  <span class="eyebrow cyan">Interactive 3D Preview</span>
+  <h2>Test our websites <span class="grad-txt">live right here</span></h2>
+  <p class="lede mute">Switch industries and toggle between <b>Desktop</b> and <b>Mobile 3D Phone</b> views. Click buttons inside the frame &mdash; this is how fast and smooth your customers' experience will feel.</p>
+ </div>
+ {live_previewer_html()}
+</div></section>
+
+<section id="pricing"><div class="wrap">
+ <div class="sec-center reveal">
+  <span class="eyebrow gold">Transparent Launch Packages</span>
+  <h2>Start big without a huge agency bill</h2>
+  <p class="lede mute">Landing pages start at a clear <b>&#8377;3,999</b>. Full stores, business software and mobile apps are custom-quoted after reviewing your goals.</p>
+ </div>
+ <div class="price-grid">
+  <article class="p-card popular reveal">
+   <span class="p-ribbon">&#9733; Most Popular &middot; Grand Launch</span>
+   <div class="p-ico c1">{ICO_WEB}</div>
+   <h3>Landing Page Starter</h3>
+   <div class="p-num"><small>Starting from</small><strong>&#8377;3,999</strong><span>one-time build</span></div>
+   <p>A vibrant, high-converting single-page website built to capture leads from ads, Instagram &amp; Google.</p>
+   <ul class="ticks">
+    <li>Custom colorful design (zero boring templates)</li>
+    <li>Interactive 3D-feel hover &amp; motion polish</li>
+    <li>Phone, tablet &amp; desktop responsive</li>
+    <li>WhatsApp, call &amp; enquiry form integration</li>
+    <li>SEO structure + Google Search Console guidance</li>
+    <li>Direct revisions with Abhishek before launch</li>
+   </ul>
+   <a class="btn" style="width:100%;margin-top:auto" href="contact.html?service=website&amp;note=I%20want%20the%20Landing%20Page%20Starter%20(%E2%82%B93%2C999%2B).#brief">Book &#8377;3,999+ Page {ICO_ARROW}</a>
+  </article>
+  <article class="p-card reveal" style="--d:90ms">
+   <div class="p-ico c2">{ICO_SW}</div>
+   <h3>Multi-Page Site &amp; Store</h3>
+   <div class="p-num"><small>Tailored scope</small><strong>Custom</strong><span>quoted after brief</span></div>
+   <p>Complete multi-page company websites, product catalogues, online stores &amp; Razorpay/Stripe checkout.</p>
+   <ul class="ticks">
+    <li>Multi-page architecture &amp; interactive menus</li>
+    <li>Product filters, cart &amp; WhatsApp ordering</li>
+    <li>Razorpay / Stripe payment gateway setup</li>
+    <li>Admin dashboards &amp; custom automation</li>
+    <li>Billing, ERP, CRM &amp; invoice matching</li>
+   </ul>
+   <a class="btn alt" style="width:100%;margin-top:auto" href="contact.html?service=software&amp;note=I%20need%20a%20multi-page%20website%20or%20custom%20business%20software.#brief">Get Custom Quote</a>
+  </article>
+  <article class="p-card reveal" style="--d:180ms">
+   <div class="p-ico c3">{ICO_APP}</div>
+   <h3>Mobile Apps (Android &amp; iOS)</h3>
+   <div class="p-num"><small>Tailored scope</small><strong>Custom</strong><span>quoted after brief</span></div>
+   <p>One smooth codebase for Android &amp; iOS apps connected with your landing page &amp; admin dashboard.</p>
+   <ul class="ticks">
+    <li>Flutter / React Native cross-platform builds</li>
+    <li>Push notifications, payments, camera &amp; GPS</li>
+    <li>Customer login + live admin sync panel</li>
+    <li>Play Store &amp; App Store publishing support</li>
+    <li>Post-launch updates &amp; technical support</li>
+   </ul>
+   <a class="btn alt" style="width:100%;margin-top:auto" href="contact.html?service=app&amp;note=I%20want%20an%20Android%20%26%20iOS%20mobile%20app.#brief">Discuss App Idea</a>
+  </article>
+ </div>
+ <p class="hint" style="text-align:center;margin-top:18px">Domain, hosting &amp; extra custom pages/integrations are quoted transparently up front before any work begins.</p>
+</div></section>
+
 <section class="tint"><div class="wrap split">
  <div class="reveal">
-  {frame("sitebanao.info", '<video id="v1" autoplay muted loop playsinline preload="metadata" poster="assets/hero-poster.jpg" aria-label="Dhanvista overview video"><source src="assets/hero-video.mp4" type="video/mp4"></video><div class="ctrls"><button id="v1mute" type="button">Sound on</button><button id="v1play" type="button">Pause</button></div>')}
+  {frame("sitebanao.info", '<video id="v1" autoplay muted loop playsinline preload="metadata" poster="assets/hero-poster.jpg" aria-label="Overview video"><source src="assets/hero-video.mp4" type="video/mp4"></video><div class="ctrls"><button id="v1mute" type="button">Sound on</button><button id="v1play" type="button">Pause</button></div>')}
  </div>
  <div class="reveal" style="--d:80ms">
-  <span class="eyebrow">Direct developer workflow</span>
-  <h2>One person from first call to launch</h2>
-  <p class="lede">No agency layers and no sales middlemen. The person who listens to your requirement is the person who writes the code, so nothing gets lost on the way.</p>
+  <span class="eyebrow">Direct Studio Advantage</span>
+  <h2>One expert from first call to grand launch</h2>
+  <p class="lede">No agency layers, no slow ticket queues, no sales middlemen. Under <b>{BRAND_MAIN} &middot; {BRAND_SUB}</b>, the person who understands your business is the exact developer who crafts your design &amp; code.</p>
   <ul class="ticks">
-   <li>Fast sites that work cleanly on phone and PC</li>
-   <li>Custom software that replaces manual, repeated work</li>
-   <li>Android and iOS apps shipped from one codebase</li>
+   <li>Fast delivery with clear milestone previews</li>
+   <li>Built for Google Ads, Instagram &amp; organic SEO traffic</li>
+   <li>Full post-launch help with domain, SSL &amp; business email</li>
   </ul>
-  <div class="row-btn"><a class="btn alt" href="about.html">About Abhishek {ICO_ARROW}</a></div>
+  <div class="row-btn"><a class="btn alt" href="about.html">Meet Abhishek {ICO_ARROW}</a><a class="btn" href="work.html">All Live Demos</a></div>
  </div>
 </div></section>
 
 <section><div class="wrap">
- <div class="spotlight reveal">
-  <div class="spot-copy">
-   <span class="eyebrow">Featured offer &middot; Landing Pages</span>
-   <h2>Launch a high-converting landing page starting from <span class="price-inline">&#8377;3,999</span></h2>
-   <p class="lede">Designed to turn visitors into real WhatsApp, call and email enquiries &mdash; engineered cleanly by Abhishek Kumar under <b>Dhanvista</b> and marketed through <b>SiteBanao</b>.</p>
-   <div class="spot-price-row">
-    <div class="spot-price"><small>Starting from</small><strong>&#8377;3,999</strong><span>one-time build</span></div>
-    <div class="spot-meta"><b>No bloated templates</b><span>Exact scope, pages &amp; timeline confirmed before coding starts.</span></div>
-   </div>
-   <div class="row-btn">
-    <a class="btn" href="contact.html?service=website&amp;note=I%20want%20a%20professional%20landing%20page%20(starting%20from%20%E2%82%B93%2C999).#brief">Book landing page {ICO_ARROW}</a>
-    <a class="btn alt" href="{WA_HI}" target="_blank" rel="noopener">{ICO_WA}<span>Ask on WhatsApp</span></a>
-   </div>
-  </div>
-  <div class="spot-card">
-   <div class="spot-card-head"><h3>What's included</h3><span class="badge-ok">Ready to convert</span></div>
-   <ul class="ticks">
-    <li>Custom, brand-matched responsive layout (phone, tablet &amp; PC)</li>
-    <li>Clear headline, service sections &amp; strong call-to-action flow</li>
-    <li>Direct WhatsApp, call &amp; enquiry form integration</li>
-    <li>Fast performance, clean code &amp; on-page SEO fundamentals</li>
-    <li>Google Search Console &amp; custom domain connection support</li>
-    <li>Direct revisions with Abhishek before going live</li>
-   </ul>
-   <p class="hint" style="margin-top:16px">Domain, hosting &amp; extra pages/integrations (payments, multi-page sites, stores) are quoted clearly up front if needed.</p>
-  </div>
- </div>
-</div></section>
-
-<section class="tint"><div class="wrap">
- <div class="sec-head reveal">
-  <div>
-   <span class="eyebrow">Services</span>
-   <h2>What Dhanvista builds</h2>
-   <p class="lede mute">Pick one or combine them into a complete package. Every project starts with a free requirement call.</p>
-  </div>
-  <a class="btn alt sm" href="services.html">Compare all services {ICO_ARROW}</a>
- </div>
- <div class="svc-grid">
-  <article class="svc-card featured reveal">
-   <span class="pop-badge">From &#8377;3,999</span>
-   <div class="ico">{ICO_WEB}</div>
-   <h3>Websites &amp; Landing Pages</h3>
-   <div class="svc-price"><strong>&#8377;3,999</strong><span>starting for landing pages</span></div>
-   <p>High-converting landing pages, business websites and online stores built to load fast and rank cleanly on Google.</p>
-   <ul class="ticks sm"><li>Phone &amp; PC responsive</li><li>SEO-ready structure &amp; forms</li><li>Payment gateway ready</li></ul>
-   <div class="mini-tools"><span>Next.js</span><span>React</span><span>Tailwind</span></div>
-   <a class="card-link" href="services.html#website">Website details {ICO_ARROW}</a>
-  </article>
-  <article class="svc-card reveal" style="--d:90ms">
-   <span class="pop-badge neutral">Custom quote</span>
-   <div class="ico">{ICO_SW}</div>
-   <h3>Business software</h3>
-   <div class="svc-price"><strong>Custom</strong><span>quoted after brief</span></div>
-   <p>Replace spreadsheets and manual entry with custom billing tools, ERP, CRM, dashboards and workflow automation.</p>
-   <ul class="ticks sm"><li>Billing &amp; invoice matching</li><li>Role-based admin panels</li><li>WhatsApp &amp; email alerts</li></ul>
-   <div class="mini-tools"><span>Python</span><span>Node.js</span><span>APIs</span></div>
-   <a class="card-link" href="services.html#software">Software details {ICO_ARROW}</a>
-  </article>
-  <article class="svc-card reveal" style="--d:180ms">
-   <span class="pop-badge neutral">Custom quote</span>
-   <div class="ico">{ICO_APP}</div>
-   <h3>Mobile apps</h3>
-   <div class="svc-price"><strong>Custom</strong><span>quoted after brief</span></div>
-   <p>One codebase for both Android and iOS &mdash; with payments, notifications, camera, GPS and store publishing.</p>
-   <ul class="ticks sm"><li>Android &amp; iOS together</li><li>Push notifications &amp; login</li><li>Play Store &amp; App Store launch</li></ul>
-   <div class="mini-tools"><span>Flutter</span><span>React Native</span></div>
-   <a class="card-link" href="services.html#app">App details {ICO_ARROW}</a>
-  </article>
- </div>
-</div></section>
-
-<section><div class="wrap">
- <div class="reveal">
-  <span class="eyebrow">Why choose Dhanvista</span>
-  <h2>Built like a partner, not a ticket queue</h2>
- </div>
- <div class="compare-grid">
-  <div class="cmp good reveal">
-   <div class="cmp-head"><h3>With Dhanvista</h3><span class="badge-ok">Direct model</span></div>
-   <ul class="ticks">
-    <li>Speak directly with Abhishek, the developer writing the code</li>
-    <li>Clear written scope, timeline and cost before starting</li>
-    <li>Built around your exact workflow &mdash; no bloated templates</li>
-    <li>Direct post-launch fixes, domain setup and hosting help</li>
-   </ul>
-  </div>
-  <div class="cmp muted reveal" style="--d:100ms">
-   <div class="cmp-head"><h3>Typical agency</h3><span class="badge-soft">Multi-layer</span></div>
-   <ul class="cross">
-    <li>Sales team promises one thing, junior devs build another</li>
-    <li>Fixed packages packed with features you do not need</li>
-    <li>Slow feedback loops across managers and tickets</li>
-    <li>Extra surprise fees after the project goes live</li>
-   </ul>
-  </div>
- </div>
- <div class="stack-bar reveal">
-  <span class="stack-lbl">Modern stack</span>
-  <div class="tools">
-   <span>Next.js</span><span>React</span><span>Node.js</span><span>Python</span><span>Tailwind CSS</span><span>Flutter</span><span>React Native</span><span>PostgreSQL</span><span>Razorpay</span><span>Custom Domains</span>
-  </div>
- </div>
-</div></section>
-
-<section class="tint"><div class="wrap">
- <div class="reveal">
-  <span class="eyebrow">Simple 4-step process</span>
-  <h2>How a project starts</h2>
-  <p class="lede mute">Landing pages start from &#8377;3,999. You never pay to share a requirement, and you never see a surprise price.</p>
+ <div class="sec-center reveal">
+  <span class="eyebrow pink">Simple 4-Step Launch</span>
+  <h2>How your website goes live</h2>
  </div>
  <ol class="steps reveal">
-  <li><h3>You share the requirement</h3><p>Tell us what you need in plain words. Hindi or Hinglish is completely fine.</p></li>
-  <li><h3>Abhishek calls you</h3><p>A free call to understand your goal and ask the right practical questions.</p></li>
-  <li><h3>You get the plan</h3><p>Clear scope, timeline and cost in writing before any code is written.</p></li>
-  <li><h3>Build and launch</h3><p>Development with progress reviews, launch on your domain, and ongoing support.</p></li>
+  <li><h3>Pick a style or share your idea</h3><p>Tell us your business &amp; goal in plain words (Hindi or Hinglish works great).</p></li>
+  <li><h3>Free quick call with Abhishek</h3><p>We align on colors, sections, target audience &amp; exact final scope.</p></li>
+  <li><h3>Live preview &amp; revisions</h3><p>You inspect the real interactive preview link and request tweaks directly.</p></li>
+  <li><h3>Go live &amp; start converting</h3><p>Launch on your custom domain with HTTPS, WhatsApp leads &amp; Google indexing.</p></li>
  </ol>
- <div class="row-btn reveal"><a class="btn" href="contact.html#brief">Share your requirement {ICO_ARROW}</a><a class="btn alt" href="process.html">Read the full process</a></div>
+</div></section>
+
+<section class="tint" id="quick-order"><div class="wrap split">
+ <div class="reveal">
+  <span class="eyebrow gold">Fast Booking &middot; Replies in 24h</span>
+  <h2>Ready to build your landing page?</h2>
+  <p class="lede">Send a quick brief in 30 seconds. Abhishek replies personally on WhatsApp or <b>{EMAIL}</b> with your exact plan and timeline.</p>
+  <div class="quick-perks">
+   <div><b>&#10003; Free first call</b><span>Zero pressure, clear advice</span></div>
+   <div><b>&#10003; From &#8377;3,999</b><span>Landing page starter offer</span></div>
+   <div><b>&#10003; Direct WhatsApp</b><span>{PHONE}</span></div>
+  </div>
+ </div>
+ <form class="sheet brief reveal" id="quickBrief" style="--d:90ms">
+  <div class="sheet-top"><h3>Start your brief</h3><span class="mini-tag">Free review</span></div>
+  <p class="mute">Choose what you need &amp; continue to WhatsApp or Email.</p>
+  <div class="chips" role="radiogroup" aria-label="What do you need?">
+   <label class="chip"><input type="radio" name="qs" value="website" checked><span>Landing Page (&#8377;3,999+)</span></label>
+   <label class="chip"><input type="radio" name="qs" value="software"><span>Business Software</span></label>
+   <label class="chip"><input type="radio" name="qs" value="app"><span>Mobile App</span></label>
+   <label class="chip"><input type="radio" name="qs" value="unsure"><span>Need Advice</span></label>
+  </div>
+  <label class="l" for="qnote">Tell us about your business</label>
+  <textarea id="qnote" rows="3" placeholder="Example: I run a clinic / shop / coaching center and want a colorful landing page like the AuraSmile demo."></textarea>
+  <button class="btn" type="submit" style="width:100%;margin-top:16px">Continue to Order {ICO_ARROW}</button>
+ </form>
 </div></section>
 ''' + cta()
 
 ld_site = json.dumps({
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "name": "Dhanvista",
-    "alternateName": ["Dhanvista by Abhishek Kumar", "SiteBanao"],
+    "name": f"{BRAND_MAIN} — {BRAND_SUB}",
+    "alternateName": ["Dhanvista", "SiteBanao", BRAND_SUB],
     "url": BASE,
 }, ensure_ascii=False)
 page(
     "index.html",
-    "Dhanvista | Professional Landing Pages from ₹3,999, Software & Apps (SiteBanao)",
-    "Professional landing pages starting from ₹3,999, custom business software and Android/iOS apps by Dhanvista in New Delhi. Marketed by SiteBanao (sitebanao.info).",
+    f"{BRAND_MAIN} — {BRAND_SUB} | Colorful Landing Page Maker from ₹3,999",
+    f"{BRAND_MAIN} by {BRAND_SUB}: Professional, colorful, 3D-feel landing pages starting from ₹3,999. Explore 4 live interactive website demos, custom software & mobile apps.",
     home,
     f'<script type="application/ld+json">{ld_home}</script>\n<script type="application/ld+json">{ld_site}</script>\n',
 )
 
-# ---------------- SERVICES ----------------
+# ---------------- LIVE DEMOS PAGE ----------------
+work = f'''<div class="page-head color-head"><div class="wrap">
+ <span class="eyebrow pink">Interactive Portfolio Showcase</span>
+ <h1>Explore our live demo websites</h1>
+ <p class="lede">Click, zoom, filter and test all 4 colorful landing page concepts built by <b>{BRAND_MAIN} &middot; {BRAND_SUB}</b> &mdash; plus watch our app + admin dashboard walkthrough video.</p>
+</div></div>
+<section><div class="wrap">
+ <div class="shot-grid" id="shotGrid">{demo_cards_html()}</div>
+</div></section>
+<section class="tint"><div class="wrap">
+ <div class="sec-center reveal"><span class="eyebrow cyan">Desktop &amp; Mobile 3D</span><h2>Try any demo inside the frame</h2></div>
+ {live_previewer_html()}
+</div></section>
+<section><div class="wrap split">
+ <div class="reveal">
+  {frame("demo.sitebanao.info", '<video id="v2" muted loop playsinline preload="metadata" poster="assets/demo-poster.jpg" aria-label="Software walkthrough video"><source src="assets/demo-video.mp4" type="video/mp4"></video><div class="ctrls"><button id="v2mute" type="button">Sound on</button><button id="v2play" type="button">Play</button></div>')}
+ </div>
+ <div class="reveal" style="--d:90ms">
+  <span class="eyebrow gold">Bonus &middot; Custom Systems</span>
+  <h2>App &amp; admin dashboard walkthrough</h2>
+  <ul class="ticks">
+   <li>Changes appear in the customer app and admin dashboard instantly</li>
+   <li>Separate, secure logins for admins and customers</li>
+   <li>Full plan reviewed with Abhishek before any code is written</li>
+  </ul>
+  <div class="row-btn">
+   <a class="btn" href="contact.html?service=software&amp;note=I%20watched%20the%20demo%20and%20want%20a%20similar%20system.#brief">Request Similar System {ICO_ARROW}</a>
+   <a class="btn alt" href="services.html">See Packages</a>
+  </div>
+ </div>
+</div></section>
+''' + cta()
+
+page(
+    "work.html",
+    f"Live Demos & Screenshots | {BRAND_MAIN} — {BRAND_SUB}",
+    "Test 4 live colorful landing page demos (Clinic, D2C Store, Café, Real Estate) and watch our app + admin dashboard walkthrough.",
+    work,
+)
+
+# ---------------- SERVICES / PACKAGES ----------------
 def svc_block(id_, ico, name, intro, items, tools, use, svc_param, badge=""):
     lis = "".join(f"<li>{i}</li>" for i in items)
     tl = "".join(f"<span>{t}</span>" for t in tools)
-    b = f'<span class="tag">{badge}</span>' if badge else ""
+    b = f'<span class="eyebrow gold">{badge}</span>' if badge else ""
     return f'''<section id="{id_}"><div class="wrap split">
  <div class="reveal">{b}<div class="svc-ico-lg">{ico}</div><h2>{name}</h2><p class="lede">{intro}</p>
   <div class="row-btn"><a class="btn" href="contact.html?service={svc_param}#brief">Share a {use} requirement {ICO_ARROW}</a></div></div>
@@ -392,154 +543,120 @@ def svc_block(id_, ico, name, intro, items, tools, use, svc_param, badge=""):
 </div></section>
 '''
 
-services = f'''<div class="page-head"><div class="wrap"><span class="eyebrow">Services &middot; Dhanvista</span><h1>Three things Dhanvista builds</h1><p class="lede">Each project starts the same way: you describe what you need, and Abhishek comes back with a plan, a timeline and a cost. Marketed via SiteBanao.</p></div></div>
+services = f'''<div class="page-head color-head"><div class="wrap"><span class="eyebrow gold">Packages &middot; {BRAND_MAIN}</span><h1>Landing pages from &#8377;3,999, built for growth</h1><p class="lede">Start with a bold landing page or scale into a multi-page website, custom business software, or mobile app with <b>{BRAND_SUB}</b>.</p></div></div>
 ''' + svc_block(
-    "website", ICO_WEB, "Websites &amp; Landing Pages",
-    "Professional landing pages starting from ₹3,999, plus full business websites and online stores that load fast, look sharp on every screen and are ready for search engines.",
-    ["Landing pages starting from ₹3,999", "Works smoothly on phone, tablet and PC", "SEO-ready pages & Search Console setup", "Online stores and product catalogues", "Payment gateway (Razorpay or Stripe)", "Contact, WhatsApp and email enquiry forms"],
-    ["Next.js", "React", "Tailwind", "Node.js"], "website", "website", "Starting from ₹3,999"
+    "website", ICO_WEB, "Landing Pages &amp; Websites",
+    "Professional landing pages starting from ₹3,999, plus full business websites and online stores engineered to load fast, wow visitors and convert leads.",
+    ["Landing pages starting from ₹3,999", "Colorful, 3D-feel custom responsive UI", "SEO-ready pages & Search Console setup", "Online stores, carts & catalogues", "Razorpay or Stripe payment gateway", "WhatsApp, call & email lead forms"],
+    ["Next.js", "React", "Tailwind", "Node.js"], "landing page", "website", "Starting from ₹3,999"
 ) + '<div class="tint">' + svc_block(
     "software", ICO_SW, "Business software",
-    "Stop repeating the same work by hand. Custom tools for billing, accounts, customer records and day-to-day operations.",
+    "Stop repeating manual work. Custom billing, ERP, CRM, dashboards and workflow automation tailored to your operations.",
     ["Billing, ERP and CRM tools", "Admin panels and live dashboards", "Accounting and invoice matching", "Workflow automation", "Secure databases and APIs", "WhatsApp and email alerts"],
-    ["Python", "Node.js", "APIs", "Databases"], "software", "software", "Most requested"
+    ["Python", "Node.js", "APIs", "Databases"], "software", "software", "Custom quote"
 ) + '</div>' + svc_block(
     "app", ICO_APP, "Mobile apps",
-    "One codebase for Android and iOS, so you do not pay for two separate apps. Payments, notifications, camera and GPS can all be part of it.",
+    "One codebase for Android and iOS &mdash; with payments, push notifications, camera, GPS and full Play Store / App Store launch.",
     ["Android and iOS from one codebase", "Push notifications", "Payments & checkout", "Camera and GPS features", "Play Store and App Store publishing", "Client login and admin dashboard"],
-    ["Flutter", "React Native"], "app", "app", "Android & iOS"
-) + cta("Not sure which one you need?", "Describe the problem you want solved. Abhishek will suggest what fits best.")
+    ["Flutter", "React Native"], "mobile app", "app", "Custom quote"
+) + cta("Not sure which package fits?", "Describe your goal. Abhishek will reply with the cleanest option and honest timeline.")
 
 page(
     "services.html",
-    "Services | Website, Software & Mobile App Development | Dhanvista · SiteBanao",
-    "Website development, custom business software and Android/iOS app development by Dhanvista in New Delhi (marketed by SiteBanao). Share your requirement for a plan, timeline and cost.",
+    f"Packages & Services | {BRAND_MAIN} — {BRAND_SUB}",
+    "Landing pages starting from ₹3,999, multi-page websites, online stores, custom business software and Android/iOS mobile apps.",
     services,
-)
-
-# ---------------- DEMO ----------------
-work = f'''<div class="page-head"><div class="wrap"><span class="eyebrow">Live walkthrough</span><h1>See an app and a dashboard working together</h1><p class="lede">This walkthrough shows how a customer app and an admin dashboard stay in sync in real time.</p></div></div>
-<section><div class="wrap split">
- <div class="reveal">
-  {frame("demo.sitebanao.info", '<video id="v2" muted loop playsinline preload="metadata" poster="assets/demo-poster.jpg" aria-label="Software walkthrough video"><source src="assets/demo-video.mp4" type="video/mp4"></video><div class="ctrls"><button id="v2mute" type="button">Sound on</button><button id="v2play" type="button">Play</button></div>')}
- </div>
- <div class="reveal" style="--d:90ms">
-  <span class="eyebrow">Customer app + Admin panel</span>
-  <h2>What the demo shows</h2>
-  <ul class="ticks">
-   <li>Changes appear in the app and the dashboard instantly</li>
-   <li>Separate, secure logins for admins and customers</li>
-   <li>You review the full plan with Abhishek before coding starts</li>
-  </ul>
-  <div class="row-btn">
-   <a class="btn" href="contact.html?service=software&note=I%20watched%20the%20demo%20and%20want%20a%20similar%20system.#brief">I want a system like this {ICO_ARROW}</a>
-   <a class="btn alt" href="services.html">See all services</a>
-  </div>
- </div>
-</div></section>
-''' + cta("Want something similar for your business?", "Tell us what it should do. The cost and time are shared after Abhishek reads your requirement.")
-
-page(
-    "work.html",
-    "Demo | App & Admin Dashboard Walkthrough | Dhanvista · SiteBanao",
-    "Watch a walkthrough of a customer app and an admin dashboard staying in sync, built by Dhanvista (marketed by SiteBanao).",
-    work,
 )
 
 # ---------------- PROCESS + FAQ ----------------
 FAQ = [
-    ("How much will my project cost?", "Professional landing pages start from ₹3,999. Larger websites, custom business software and mobile apps depend on your features and scope, so there is no fixed price list for those. Share your requirement first and Abhishek shares the exact cost and timeline before any work starts."),
-    ("How long will it take?", "That also depends on the requirement. Abhishek shares the timeline together with the cost, before any work starts. If you have a launch date in mind, mention it."),
-    ("Do I pay to share my requirement?", "No. Sharing your requirement and the first call to understand your goal are completely free."),
-    ("Who will I talk to?", "Directly to Abhishek Kumar, the developer who builds your project under the Dhanvista brand. There are no sales middlemen."),
-    ("What is the relationship between Dhanvista and SiteBanao?", "Dhanvista is the development brand led by Abhishek Kumar. SiteBanao (sitebanao.info) is the marketing and web platform used to connect businesses directly with Dhanvista."),
-    ("I am not sure what I need. Can I still write to you?", "Yes. Describe the problem or the work you want to save time on. Abhishek will suggest what fits."),
-    ("Can you build a website and an app together?", "Yes. Choose the complete business package in the requirement form, or describe both in your own words."),
-    ("Which technologies do you use?", "Next.js, React, Node.js, Python and Tailwind CSS for web and software, and Flutter or React Native for Android and iOS apps."),
-    ("Will you help after the project is live?", "Yes. Support after launch includes bug fixes, updates, domain setup and cloud hosting."),
-    ("Can you publish my app on the Play Store and App Store?", "Yes. Publishing is part of the mobile app service."),
-    ("Where are you based?", "New Delhi. Dhanvista serves Delhi, Gurugram, Noida and clients across India."),
+    ("How much does a landing page cost?", "Professional, colorful landing pages start from ₹3,999 (one-time build). Domain, hosting, extra pages, ecommerce stores, custom business software and mobile apps are quoted clearly after reviewing your requirement."),
+    ("Are the demo websites on this site real?", "Yes! AuraSmile Care, VerveThreads, Masala & Roast, and SkylineNest are interactive fictional demo concepts built by us so you can click, explore and see the exact quality before ordering."),
+    ("How long will it take to launch?", "Timeline depends on the scope and revisions. Abhishek shares the exact delivery schedule together with your quote before starting. Mention any target launch date in your brief."),
+    ("Do I pay to share my requirement?", "No. Sharing your requirement and the first call to understand your business are completely free."),
+    ("Who will I talk to?", f"Directly to Abhishek Kumar under {BRAND_MAIN} · {BRAND_SUB}. There are no sales middlemen."),
+    ("Can you build a website and a mobile app together?", "Yes. Choose the complete business package in the requirement form, or describe both in your own words."),
+    ("Which technologies do you use?", "HTML/CSS/JS, Next.js, React, Node.js, Python and Tailwind CSS for fast web builds, plus Flutter or React Native for Android and iOS apps."),
+    ("Will you help after the project is live?", "Yes. Post-launch support includes bug fixes, updates, domain/DNS setup, HTTPS, business email and Search Console guidance."),
+    ("Can you publish my app on the Play Store and App Store?", "Yes. Store publishing is included in the mobile app service."),
+    ("Where are you based?", "New Delhi. We serve Delhi, Gurugram, Noida and clients across India."),
 ]
 faq_html = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in FAQ)
 ld_faq = json.dumps({
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "mainEntity": [
-        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
-        for q, a in FAQ
-    ],
+    "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ],
 }, ensure_ascii=False)
 
-process = f'''<div class="page-head"><div class="wrap"><span class="eyebrow">Transparent workflow</span><h1>How a project works, from first message to launch</h1><p class="lede">You start by sharing your requirement. Prices and timelines come after, once Abhishek understands what you need.</p></div></div>
+process = f'''<div class="page-head color-head"><div class="wrap"><span class="eyebrow cyan">Transparent Workflow</span><h1>From first message to grand launch</h1><p class="lede">Landing pages start from <b>&#8377;3,999</b>. Every project follows a clear 5-step process with zero surprises.</p></div></div>
 <section><div class="wrap">
  <ol class="steps tall reveal">
-  <li><h3>You share your requirement</h3><p>Fill the short form with your name, phone number and what you need. Add features and reference links if you have them. Send it via WhatsApp or email ({EMAIL}) directly to Abhishek.</p></li>
-  <li><h3>Abhishek reviews it and calls you</h3><p>A free call to understand your business and your goal, and to ask what the form could not.</p></li>
-  <li><h3>You receive the plan</h3><p>The scope, the timeline and the cost, shared with you in writing before any code is written. You decide whether to go ahead.</p></li>
-  <li><h3>Build, review and launch</h3><p>Development with you reviewing the progress, then launch on your domain and hosting.</p></li>
-  <li><h3>Support after launch</h3><p>Bug fixes, updates, domain setup and cloud hosting help once you are live.</p></li>
+  <li><h3>You share your requirement</h3><p>Pick a demo vibe or describe your goal in the short form. Send it on WhatsApp or email ({EMAIL}) directly to Abhishek.</p></li>
+  <li><h3>Abhishek reviews it and calls you</h3><p>A free call to understand your customers, offers and target launch date.</p></li>
+  <li><h3>You receive the written plan</h3><p>Exact scope, timeline and cost shared before any code is written. Decide only when you feel confident.</p></li>
+  <li><h3>Design, build, preview &amp; launch</h3><p>You review the real live preview link, request revisions, and launch cleanly on your domain with HTTPS.</p></li>
+  <li><h3>Support after launch</h3><p>Updates, bug fixes, SEO guidance, domain setup and email configuration help.</p></li>
  </ol>
- <div class="row-btn"><a class="btn" href="contact.html#brief">Share your requirement {ICO_ARROW}</a></div>
+ <div class="row-btn"><a class="btn" href="contact.html#brief">Start Your Project {ICO_ARROW}</a><a class="btn alt" href="work.html">Explore Live Demos</a></div>
 </div></section>
 <section class="tint"><div class="wrap" style="max-width:860px">
- <span class="eyebrow">FAQ</span>
+ <span class="eyebrow pink">FAQ</span>
  <h2>Questions people ask</h2>
  <div class="faq-box reveal" style="margin-top:22px">{faq_html}</div>
- <p class="mute" style="margin-top:26px">Still have a question? Use the <b>Ask a question</b> button at the bottom right, email <a href="{MAIL_HI}" style="color:var(--blue-d);font-weight:600">{EMAIL}</a>, or message Abhishek on <a href="{WA_HI}" target="_blank" rel="noopener" style="color:var(--blue-d);font-weight:600">WhatsApp</a>.</p>
+ <p class="mute" style="margin-top:26px">Still have a question? Tap <b>Ask a question</b> at the bottom right, email <a href="{MAIL_HI}" style="color:var(--indigo);font-weight:700">{EMAIL}</a>, or message Abhishek on <a href="{WA_HI}" target="_blank" rel="noopener" style="color:var(--indigo);font-weight:700">WhatsApp</a>.</p>
 </div></section>
 '''
 
 page(
     "process.html",
-    "How it works & FAQ | Dhanvista · SiteBanao",
-    "How a Dhanvista project works: share your requirement, get a free call, receive the plan with timeline and cost, then build and launch. Answers to common questions.",
+    f"How it works & FAQ | {BRAND_MAIN} — {BRAND_SUB}",
+    "How our ₹3,999+ landing page and custom web/app process works, plus answers to common questions.",
     process,
     f'<script type="application/ld+json">{ld_faq}</script>\n',
 )
 
 # ---------------- ABOUT ----------------
-about = f'''<div class="page-head"><div class="wrap"><span class="eyebrow">About</span><h1>One person to talk to, from idea to launch</h1><p class="lede">You speak directly with Abhishek Kumar under the Dhanvista brand &mdash; marketed through SiteBanao &mdash; with no sales middlemen.</p></div></div>
+about = f'''<div class="page-head color-head"><div class="wrap"><span class="eyebrow pink">About the Studio</span><h1><span class="grad-txt">{BRAND_MAIN}</span> &middot; {BRAND_SUB}</h1><p class="lede">You talk directly to the designer and developer who builds your website, software or app &mdash; no sales middlemen, no rigid templates.</p></div></div>
 <section><div class="wrap split">
  <div class="card card-elev reveal">
-  <div class="id-top"><img src="assets/logo-large.png" alt="Dhanvista emblem" width="76" height="76" loading="lazy"><div><h3 style="margin:0">Abhishek Kumar</h3><span class="mute">Lead developer, Dhanvista</span><div class="mkt-pill sm">{ICO_SPARK}<span>Marketed by <b>SiteBanao</b></span></div></div></div>
+  <div class="id-top"><img src="assets/logo-large.png" alt="Logo" width="76" height="76" loading="lazy"><div><h3 style="margin:0"><span style="color:var(--indigo);font-size:1.35em">{BRAND_MAIN}</span> &middot; {BRAND_SUB}</h3><span class="mute">Landing Page Maker &amp; Full-Stack Developer</span></div></div>
   <div class="rows">
    <div class="r"><span>Phone</span><b><a href="tel:+919555613854">{PHONE}</a></b></div>
    <div class="r"><span>Email</span><b><a href="{MAIL_HI}">{EMAIL}</a></b></div>
    <div class="r"><span>WhatsApp</span><b><a href="{WA_HI}" target="_blank" rel="noopener">Message anytime</a></b></div>
    <div class="r"><span>Website</span><b><a href="{BASE}">sitebanao.info</a></b></div>
-   <div class="r"><span>Location</span><b>New Delhi, India</b></div>
-   <div class="r"><span>Serves</span><b>Delhi, Gurugram, Noida &amp; all India</b></div>
+   <div class="r"><span>Starting offer</span><b>Landing pages from &#8377;3,999</b></div>
+   <div class="r"><span>Location</span><b>New Delhi, serving all India</b></div>
   </div>
  </div>
  <div class="reveal" style="--d:90ms">
-  <span class="eyebrow">Brand &amp; marketing</span>
-  <h2>Dhanvista builds. SiteBanao connects.</h2>
-  <p>Dhanvista is the engineering brand behind every website, custom software tool and mobile app. <b>SiteBanao</b> (sitebanao.info) handles our marketing and outreach so business owners can reach Abhishek directly without agency friction.</p>
-  <h3 style="margin-top:30px">Tools I work with</h3>
-  <p class="mute">I pick the tool that fits your project instead of forcing one stack on every client.</p>
+  <span class="eyebrow cyan">Design + Engineering</span>
+  <h2>Built to look unforgettable &amp; load blazing fast</h2>
+  <p>Under <b>{BRAND_MAIN} &middot; {BRAND_SUB}</b>, every landing page is handcrafted to win attention immediately with bold typography, colorful palettes, subtle 3D depth, mobile-first layouts and clear calls to action.</p>
+  <h3 style="margin-top:28px">Tools I work with</h3>
   <div class="tools"><span>Next.js</span><span>React</span><span>Node.js</span><span>Python</span><span>Tailwind CSS</span><span>Flutter</span><span>React Native</span><span>PostgreSQL</span></div>
-  <h3 style="margin-top:30px">After launch</h3>
-  <p>Bug fixes, domain setup, cloud hosting and updates, so you are not left alone once the project is live.</p>
-  <div class="row-btn"><a class="btn" href="contact.html#brief">Share your requirement {ICO_ARROW}</a><a class="btn alt" href="process.html">How it works</a></div>
+  <h3 style="margin-top:28px">After launch</h3>
+  <p>Bug fixes, domain setup, HTTPS, business email, Search Console indexing and updates so your business keeps growing online.</p>
+  <div class="row-btn"><a class="btn" href="contact.html#brief">Order from &#8377;3,999 {ICO_ARROW}</a><a class="btn alt" href="work.html">View Live Demos</a></div>
  </div>
 </div></section>
 ''' + cta()
 
 page(
     "about.html",
-    "About Abhishek Kumar | Dhanvista · Marketed by SiteBanao",
-    "Dhanvista is run by Abhishek Kumar, a web, software and mobile app developer in New Delhi, marketed through SiteBanao (sitebanao.info).",
+    f"About | {BRAND_MAIN} — {BRAND_SUB}",
+    f"Meet {BRAND_SUB} behind {BRAND_MAIN} (sitebanao.info): colorful landing page maker, web, software & mobile app studio in New Delhi.",
     about,
 )
 
-# ---------------- CONTACT / REQUIREMENT ----------------
+# ---------------- CONTACT / ORDER ----------------
 feats = [
-    "Online payments", "Customer login", "Admin dashboard",
-    "WhatsApp or email alerts", "Online store or catalogue",
-    "Billing or invoices", "Reports", "Not sure yet",
+    "3D colorful hero design", "WhatsApp lead button", "Online payments",
+    "Customer login", "Admin dashboard", "Online store / catalogue",
+    "SEO & Search Console", "Not sure yet",
 ]
 feat_html = "".join(f'<label class="chip"><input type="checkbox" name="ft" value="{x}"><span>{x}</span></label>' for x in feats)
-contact = f'''<div class="page-head" id="brief"><div class="wrap"><span class="eyebrow">Free requirement review</span><h1>Share your requirement</h1><p class="lede">Tell us what you need. Abhishek reads it, calls you, and then shares the timeline and the cost. Nothing to pay at this step.</p></div></div>
+contact = f'''<div class="page-head color-head" id="brief"><div class="wrap"><span class="eyebrow gold">Launch Offer &middot; From &#8377;3,999</span><h1>Order your landing page or share an idea</h1><p class="lede">Send your details in 30 seconds. Abhishek reads every brief personally and replies with the plan, timeline and final quote.</p></div></div>
 <section><div class="wrap contact-grid">
  <div>
   <form class="card card-elev" id="reqForm" novalidate>
@@ -550,63 +667,61 @@ contact = f'''<div class="page-head" id="brief"><div class="wrap"><span class="e
    </div>
    <div class="two-col">
     <div class="field"><label class="l" for="re">Email <small>(optional)</small></label><input type="email" id="re" autocomplete="email" placeholder="you@example.com"></div>
-    <div class="field"><label class="l" for="rb">Business name <small>(optional)</small></label><input type="text" id="rb" autocomplete="organization" placeholder="Sharma Garments"></div>
+    <div class="field"><label class="l" for="rb">Business name <small>(optional)</small></label><input type="text" id="rb" autocomplete="organization" placeholder="Sharma Dental Clinic"></div>
    </div>
    <div class="field"><label class="l" for="rs">What do you need?</label>
-    <select id="rs"><option>Website development</option><option>Business software and automation</option><option>Mobile app (Android / iOS)</option><option>Complete business package</option><option>Not sure yet, I need advice</option></select></div>
+    <select id="rs"><option>Landing Page Starter (from ₹3,999)</option><option>Website development / Online store</option><option>Business software and automation</option><option>Mobile app (Android / iOS)</option><option>Complete business package</option><option>Not sure yet, I need advice</option></select></div>
    <div class="field"><span class="l" style="display:block;font-weight:600;font-size:.92rem;color:var(--ink);margin-bottom:8px">Features you may need <small style="font-weight:400;color:var(--mute)">(pick any)</small></span><div class="chips" style="margin:0">{feat_html}</div></div>
-   <div class="field"><label class="l" for="rd">Describe what you want</label><textarea id="rd" rows="5" placeholder="What is your business, who will use this, and what should it do?" required></textarea>
+   <div class="field"><label class="l" for="rd">Describe what you want</label><textarea id="rd" rows="5" placeholder="Which demo style did you like? What is your business and goal?" required></textarea>
     <p class="hint">Plain words are fine. Hindi or Hinglish works too.</p></div>
-   <div class="field"><label class="l" for="rr">A website or app you like <small>(optional)</small></label><input type="url" id="rr" placeholder="https://"></div>
+   <div class="field"><label class="l" for="rr">A website or demo link you like <small>(optional)</small></label><input type="url" id="rr" placeholder="https://"></div>
    <div class="submit-row">
     <button class="btn" type="submit">{ICO_WA}<span>Send on WhatsApp</span></button>
     <button class="btn alt" type="button" id="sendEmail">{ICO_MAIL}<span>Send via Email</span></button>
    </div>
-   <p class="hint">WhatsApp opens with your message ready for Abhishek. Email opens your mail app addressed to <b>{EMAIL}</b>.</p>
+   <p class="hint">WhatsApp opens with your brief ready for Abhishek. Email opens addressed to <b>{EMAIL}</b>.</p>
   </form>
   <div class="card card-elev" id="done" hidden>
    <span class="tag">Almost done</span>
    <h2 id="doneTitle">Press Send in WhatsApp</h2>
-   <p id="doneBody">WhatsApp should have opened with your requirement filled in. Press <b>Send</b> there to deliver it. If nothing opened, use the buttons below.</p>
+   <p id="doneBody">WhatsApp should have opened with your requirement filled in. Press <b>Send</b> there to deliver it.</p>
    <div class="row-btn">
     <a class="btn" id="again" href="#" target="_blank" rel="noopener">{ICO_WA}<span>Open WhatsApp again</span></a>
     <a class="btn alt" id="againMail" href="{MAIL_HI}">{ICO_MAIL}<span>Send by Email</span></a>
     <a class="btn alt" href="index.html">Back to home</a>
    </div>
-   <h3 style="margin-top:30px">What happens next</h3>
-   <p>Abhishek reviews your requirement and calls you. After that you get the plan with the timeline and the cost.</p>
   </div>
  </div>
  <aside class="aside card card-elev">
-  <h3>What happens next</h3>
+  <h3>{BRAND_MAIN} &middot; {BRAND_SUB}</h3>
   <ol class="steps tall" style="margin-top:18px">
-   <li style="padding-bottom:22px"><h3 style="font-size:1.05rem">Abhishek reads it</h3><p style="font-size:.95rem">Usually replies on WhatsApp or email within 24 hours.</p></li>
-   <li style="padding-bottom:22px"><h3 style="font-size:1.05rem">You get the plan</h3><p style="font-size:.95rem">Scope, timeline and cost, before any code.</p></li>
-   <li style="padding-bottom:0"><h3 style="font-size:1.05rem">You decide</h3><p style="font-size:.95rem">Go ahead only if it feels right.</p></li>
+   <li style="padding-bottom:20px"><h3 style="font-size:1.02rem">Abhishek reads it</h3><p style="font-size:.93rem">Usually replies within 24 hours on WhatsApp or email.</p></li>
+   <li style="padding-bottom:20px"><h3 style="font-size:1.02rem">You get the plan</h3><p style="font-size:.93rem">Landing pages from &#8377;3,999; full scope shared upfront.</p></li>
+   <li style="padding-bottom:0"><h3 style="font-size:1.02rem">Preview &amp; launch</h3><p style="font-size:.93rem">Approve the live preview, then go live on your domain.</p></li>
   </ol>
-  <div class="rows" style="margin-top:22px">
+  <div class="rows" style="margin-top:20px">
    <div class="r"><span>Phone</span><b><a href="tel:+919555613854">{PHONE}</a></b></div>
    <div class="r"><span>Email</span><b><a href="{MAIL_HI}">{EMAIL}</a></b></div>
   </div>
   <button class="btn alt sm copy-btn" type="button" data-copy="{EMAIL}" style="width:100%;margin-top:14px">Copy email address</button>
-  <p class="hint" style="text-align:center;margin-top:12px">Dhanvista &middot; Marketed by <b>SiteBanao</b></p>
  </aside>
 </div></section>
 '''
 
 page(
     "contact.html",
-    "Share your requirement | Dhanvista · SiteBanao",
-    "Tell Dhanvista what you need via WhatsApp or contact@sitebanao.info. Abhishek Kumar reviews your requirement, calls you, then shares the timeline and cost.",
+    f"Order Your Landing Page | {BRAND_MAIN} — {BRAND_SUB}",
+    f"Order a colorful professional landing page starting from ₹3,999 via WhatsApp or {EMAIL}.",
     contact,
 )
 
 # ---------------- sitemap ----------------
+all_urls = [(h, "1.0" if h == "index.html" else "0.85") for h, _ in NAV] + [(d["live"], "0.75") for d in DEMOS]
 urls = "".join(
-    f"  <url><loc>{BASE}{'' if h=='index.html' else h}</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>{'1.0' if h=='index.html' else '0.8'}</priority></url>\n"
-    for h, _ in NAV
+    f"  <url><loc>{BASE}{'' if h=='index.html' else h}</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>{p}</priority></url>\n"
+    for h, p in all_urls
 )
 open("sitemap.xml", "w", encoding="utf-8").write(
     f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n'
 )
-print("built", [h for h, _ in NAV])
+print("built", [h for h, _ in NAV], "+ demos:", [d["live"] for d in DEMOS])
