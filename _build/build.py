@@ -105,7 +105,7 @@ def footer():
   </div>
   <div class="fine">
    <span>&copy; <span id="yr">2026</span> Dhanvista &middot; Marketed by SiteBanao (sitebanao.info). All rights reserved.</span>
-   <span>Timelines and quotes are shared after reviewing your requirement.</span>
+   <span>Landing pages start from &#8377;3,999. Custom projects are quoted after reviewing your requirement.</span>
   </div>
  </div>
 </footer>
@@ -145,10 +145,29 @@ ld_home = json.dumps({
     "logo": BASE + "assets/logo-large.png",
     "telephone": "+919555613854",
     "email": EMAIL,
+    "priceRange": "Landing pages starting from ₹3,999",
     "founder": {"@type": "Person", "name": "Abhishek Kumar"},
     "brand": {"@type": "Brand", "name": "Dhanvista"},
     "address": {"@type": "PostalAddress", "addressLocality": "New Delhi", "addressCountry": "IN"},
     "areaServed": ["Delhi", "Gurugram", "Noida", "India"],
+    "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Dhanvista Services",
+        "itemListElement": [
+            {
+                "@type": "Offer",
+                "name": "Professional Landing Page",
+                "price": "3999",
+                "priceCurrency": "INR",
+                "description": "Custom responsive landing page starting from ₹3,999, built by Dhanvista and marketed via SiteBanao.",
+                "priceSpecification": {
+                    "@type": "PriceSpecification",
+                    "minPrice": 3999,
+                    "priceCurrency": "INR",
+                },
+            }
+        ],
+    },
     "knowsAbout": [
         "Website development",
         "Custom software development",
@@ -164,9 +183,10 @@ home = f'''<section class="hero"><div class="wrap grid">
   <h1>Tell me what you need built. <span class="hl">I'll come back with the time and the cost.</span></h1>
   <p class="lede">Dhanvista is Abhishek Kumar, a developer in New Delhi who builds fast websites, custom business software and mobile apps. Marketed online through SiteBanao &mdash; you share the requirement first, and get a clear plan before any code is written.</p>
   <div class="hero-actions">
-   <a class="btn" href="services.html">Explore services {ICO_ARROW}</a>
+   <a class="btn" href="contact.html?service=website&amp;note=I%20want%20a%20professional%20landing%20page%20(starting%20from%20%E2%82%B93%2C999).#brief">Start from &#8377;3,999 {ICO_ARROW}</a>
    <a class="btn alt" href="work.html">Watch demo</a>
   </div>
+  <div class="hero-note">Professional landing pages <b>starting from &#8377;3,999</b> &middot; Custom software &amp; apps quoted after review</div>
   <div class="facts">
    <div class="fact"><span class="fi">{ICO_USER}</span><div><b>Direct</b>Talk to Abhishek</div></div>
    <div class="fact"><span class="fi">{ICO_CODE}</span><div><b>Custom</b>Built for your goal</div></div>
@@ -188,7 +208,7 @@ home = f'''<section class="hero"><div class="wrap grid">
   <label class="l" for="qnote">What should it do?</label>
   <textarea id="qnote" rows="4" placeholder="Example: I run a garment shop in Lajpat Nagar. I want customers to browse my catalogue and order on WhatsApp."></textarea>
   <button class="btn" type="submit" style="width:100%;margin-top:16px">Continue with this brief {ICO_ARROW}</button>
-  <p class="hint">No prices here on purpose. Cost and timeline depend on your scope &mdash; Abhishek replies personally after reading your brief.</p>
+  <p class="hint">Landing pages start from <b>&#8377;3,999</b>. Final cost and timeline depend on your scope &mdash; Abhishek confirms everything after reading your brief.</p>
  </form>
 </div></section>
 
@@ -198,11 +218,11 @@ home = f'''<section class="hero"><div class="wrap grid">
   <span class="sep" aria-hidden="true"></span>
   <span><b>Marketing:</b> SiteBanao (sitebanao.info)</span>
   <span class="sep" aria-hidden="true"></span>
+  <span><b>Landing pages:</b> From &#8377;3,999</span>
+  <span class="sep" aria-hidden="true"></span>
   <span>Mobile-first &amp; SEO ready</span>
   <span class="sep" aria-hidden="true"></span>
   <span>Written scope before build</span>
-  <span class="sep" aria-hidden="true"></span>
-  <span>Post-launch support</span>
  </div>
 </div>
 
@@ -224,6 +244,36 @@ home = f'''<section class="hero"><div class="wrap grid">
 </div></section>
 
 <section><div class="wrap">
+ <div class="spotlight reveal">
+  <div class="spot-copy">
+   <span class="eyebrow">Featured offer &middot; Landing Pages</span>
+   <h2>Launch a high-converting landing page starting from <span class="price-inline">&#8377;3,999</span></h2>
+   <p class="lede">Designed to turn visitors into real WhatsApp, call and email enquiries &mdash; engineered cleanly by Abhishek Kumar under <b>Dhanvista</b> and marketed through <b>SiteBanao</b>.</p>
+   <div class="spot-price-row">
+    <div class="spot-price"><small>Starting from</small><strong>&#8377;3,999</strong><span>one-time build</span></div>
+    <div class="spot-meta"><b>No bloated templates</b><span>Exact scope, pages &amp; timeline confirmed before coding starts.</span></div>
+   </div>
+   <div class="row-btn">
+    <a class="btn" href="contact.html?service=website&amp;note=I%20want%20a%20professional%20landing%20page%20(starting%20from%20%E2%82%B93%2C999).#brief">Book landing page {ICO_ARROW}</a>
+    <a class="btn alt" href="{WA_HI}" target="_blank" rel="noopener">{ICO_WA}<span>Ask on WhatsApp</span></a>
+   </div>
+  </div>
+  <div class="spot-card">
+   <div class="spot-card-head"><h3>What's included</h3><span class="badge-ok">Ready to convert</span></div>
+   <ul class="ticks">
+    <li>Custom, brand-matched responsive layout (phone, tablet &amp; PC)</li>
+    <li>Clear headline, service sections &amp; strong call-to-action flow</li>
+    <li>Direct WhatsApp, call &amp; enquiry form integration</li>
+    <li>Fast performance, clean code &amp; on-page SEO fundamentals</li>
+    <li>Google Search Console &amp; custom domain connection support</li>
+    <li>Direct revisions with Abhishek before going live</li>
+   </ul>
+   <p class="hint" style="margin-top:16px">Domain, hosting &amp; extra pages/integrations (payments, multi-page sites, stores) are quoted clearly up front if needed.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="tint"><div class="wrap">
  <div class="sec-head reveal">
   <div>
    <span class="eyebrow">Services</span>
@@ -233,26 +283,31 @@ home = f'''<section class="hero"><div class="wrap grid">
   <a class="btn alt sm" href="services.html">Compare all services {ICO_ARROW}</a>
  </div>
  <div class="svc-grid">
-  <article class="svc-card reveal">
+  <article class="svc-card featured reveal">
+   <span class="pop-badge">From &#8377;3,999</span>
    <div class="ico">{ICO_WEB}</div>
-   <h3>Websites</h3>
-   <p>Business sites, landing pages and online stores that load fast, convert visitors and rank cleanly on Google.</p>
+   <h3>Websites &amp; Landing Pages</h3>
+   <div class="svc-price"><strong>&#8377;3,999</strong><span>starting for landing pages</span></div>
+   <p>High-converting landing pages, business websites and online stores built to load fast and rank cleanly on Google.</p>
    <ul class="ticks sm"><li>Phone &amp; PC responsive</li><li>SEO-ready structure &amp; forms</li><li>Payment gateway ready</li></ul>
    <div class="mini-tools"><span>Next.js</span><span>React</span><span>Tailwind</span></div>
    <a class="card-link" href="services.html#website">Website details {ICO_ARROW}</a>
   </article>
-  <article class="svc-card featured reveal" style="--d:90ms">
-   <span class="pop-badge">Most requested</span>
+  <article class="svc-card reveal" style="--d:90ms">
+   <span class="pop-badge neutral">Custom quote</span>
    <div class="ico">{ICO_SW}</div>
    <h3>Business software</h3>
+   <div class="svc-price"><strong>Custom</strong><span>quoted after brief</span></div>
    <p>Replace spreadsheets and manual entry with custom billing tools, ERP, CRM, dashboards and workflow automation.</p>
    <ul class="ticks sm"><li>Billing &amp; invoice matching</li><li>Role-based admin panels</li><li>WhatsApp &amp; email alerts</li></ul>
    <div class="mini-tools"><span>Python</span><span>Node.js</span><span>APIs</span></div>
    <a class="card-link" href="services.html#software">Software details {ICO_ARROW}</a>
   </article>
   <article class="svc-card reveal" style="--d:180ms">
+   <span class="pop-badge neutral">Custom quote</span>
    <div class="ico">{ICO_APP}</div>
    <h3>Mobile apps</h3>
+   <div class="svc-price"><strong>Custom</strong><span>quoted after brief</span></div>
    <p>One codebase for both Android and iOS &mdash; with payments, notifications, camera, GPS and store publishing.</p>
    <ul class="ticks sm"><li>Android &amp; iOS together</li><li>Push notifications &amp; login</li><li>Play Store &amp; App Store launch</li></ul>
    <div class="mini-tools"><span>Flutter</span><span>React Native</span></div>
@@ -261,7 +316,7 @@ home = f'''<section class="hero"><div class="wrap grid">
  </div>
 </div></section>
 
-<section class="tint"><div class="wrap">
+<section><div class="wrap">
  <div class="reveal">
   <span class="eyebrow">Why choose Dhanvista</span>
   <h2>Built like a partner, not a ticket queue</h2>
@@ -294,11 +349,11 @@ home = f'''<section class="hero"><div class="wrap grid">
  </div>
 </div></section>
 
-<section><div class="wrap">
+<section class="tint"><div class="wrap">
  <div class="reveal">
   <span class="eyebrow">Simple 4-step process</span>
   <h2>How a project starts</h2>
-  <p class="lede mute">You never pay to share a requirement, and you never see a surprise price.</p>
+  <p class="lede mute">Landing pages start from &#8377;3,999. You never pay to share a requirement, and you never see a surprise price.</p>
  </div>
  <ol class="steps reveal">
   <li><h3>You share the requirement</h3><p>Tell us what you need in plain words. Hindi or Hinglish is completely fine.</p></li>
@@ -319,8 +374,8 @@ ld_site = json.dumps({
 }, ensure_ascii=False)
 page(
     "index.html",
-    "Dhanvista | Websites, Software & Mobile Apps (Marketed by SiteBanao)",
-    "Dhanvista builds fast websites, custom business software and Android/iOS apps in New Delhi. Marketed by SiteBanao (sitebanao.info). Share your requirement for a plan, timeline and cost.",
+    "Dhanvista | Professional Landing Pages from ₹3,999, Software & Apps (SiteBanao)",
+    "Professional landing pages starting from ₹3,999, custom business software and Android/iOS apps by Dhanvista in New Delhi. Marketed by SiteBanao (sitebanao.info).",
     home,
     f'<script type="application/ld+json">{ld_home}</script>\n<script type="application/ld+json">{ld_site}</script>\n',
 )
@@ -339,10 +394,10 @@ def svc_block(id_, ico, name, intro, items, tools, use, svc_param, badge=""):
 
 services = f'''<div class="page-head"><div class="wrap"><span class="eyebrow">Services &middot; Dhanvista</span><h1>Three things Dhanvista builds</h1><p class="lede">Each project starts the same way: you describe what you need, and Abhishek comes back with a plan, a timeline and a cost. Marketed via SiteBanao.</p></div></div>
 ''' + svc_block(
-    "website", ICO_WEB, "Websites",
-    "Business sites, landing pages and online stores that load fast, look right on every screen and are ready for search engines.",
-    ["Works smoothly on phone and PC", "SEO-ready pages & Search Console setup", "Online stores and product catalogues", "Payment gateway (Razorpay or Stripe)", "Contact, WhatsApp and email enquiry forms"],
-    ["Next.js", "React", "Tailwind", "Node.js"], "website", "website", "Fast & SEO ready"
+    "website", ICO_WEB, "Websites &amp; Landing Pages",
+    "Professional landing pages starting from ₹3,999, plus full business websites and online stores that load fast, look sharp on every screen and are ready for search engines.",
+    ["Landing pages starting from ₹3,999", "Works smoothly on phone, tablet and PC", "SEO-ready pages & Search Console setup", "Online stores and product catalogues", "Payment gateway (Razorpay or Stripe)", "Contact, WhatsApp and email enquiry forms"],
+    ["Next.js", "React", "Tailwind", "Node.js"], "website", "website", "Starting from ₹3,999"
 ) + '<div class="tint">' + svc_block(
     "software", ICO_SW, "Business software",
     "Stop repeating the same work by hand. Custom tools for billing, accounts, customer records and day-to-day operations.",
@@ -393,7 +448,7 @@ page(
 
 # ---------------- PROCESS + FAQ ----------------
 FAQ = [
-    ("How much will my project cost?", "It depends on what you need, so there is no fixed price list. Send your requirement first. After Abhishek has reviewed it, he shares the cost with you."),
+    ("How much will my project cost?", "Professional landing pages start from ₹3,999. Larger websites, custom business software and mobile apps depend on your features and scope, so there is no fixed price list for those. Share your requirement first and Abhishek shares the exact cost and timeline before any work starts."),
     ("How long will it take?", "That also depends on the requirement. Abhishek shares the timeline together with the cost, before any work starts. If you have a launch date in mind, mention it."),
     ("Do I pay to share my requirement?", "No. Sharing your requirement and the first call to understand your goal are completely free."),
     ("Who will I talk to?", "Directly to Abhishek Kumar, the developer who builds your project under the Dhanvista brand. There are no sales middlemen."),
