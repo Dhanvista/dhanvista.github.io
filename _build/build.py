@@ -121,6 +121,10 @@ def head(file, title, desc, extra="", keywords="", og_img="assets/demo-clinic.jp
 <meta name="twitter:description" content="{desc}">
 <meta name="twitter:image" content="{BASE}{og_img}">
 <meta name="theme-color" content="#4338ca">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="SiteBanao">
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -129,6 +133,7 @@ def head(file, title, desc, extra="", keywords="", og_img="assets/demo-clinic.jp
 <link rel="stylesheet" href="assets/css/site.css">
 {extra}</head>
 <body>
+<div id="scrollProg" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
 <div class="announce">
  <div class="wrap announce-row">
@@ -158,9 +163,33 @@ def header(file):
 <main id="main">
 '''
 
-def footer():
+def footer(file="index.html"):
+    def tab_cls(h):
+        return ' class="mtab act" aria-current="page"' if h == file else ' class="mtab"'
     return f'''</main>
-<div class="dock"><a class="btn alt sm" href="tel:+919555613854">Call now</a><a class="btn sm" href="{WA_3999}" target="_blank" rel="noopener">{ICO_WA}<span>WhatsApp</span></a></div>
+<nav class="mob-tabs" aria-label="Mobile navigation">
+ <a href="index.html"{tab_cls("index.html")}>
+  <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
+  <span>Home</span>
+ </a>
+ <a href="work.html"{tab_cls("work.html")}>
+  <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="m10 9 5 2-5 2V9Z"/></svg>
+  <span>Demos</span>
+ </a>
+ <a href="contact.html?service=website&amp;note=I%20want%20a%20landing%20page%20starting%20from%20%E2%82%B93%2C999.#brief" class="mtab mtab-fab" aria-label="Order landing page from 3999">
+  <span class="fab-pill">&#8377;3,999+</span>
+  <span>Order</span>
+ </a>
+ <a href="services.html"{tab_cls("services.html")}>
+  <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+  <span>Packages</span>
+ </a>
+ <button type="button" class="mtab" id="mobChatTab" aria-label="Open assistant chat">
+  <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  <span>Chat</span>
+ </button>
+</nav>
+<div class="sheet-backdrop" id="sheetBg" hidden></div>
 <footer>
  <div class="wrap">
   <div class="cols">
@@ -217,9 +246,10 @@ def demo_cards_html():
         order_url = f"contact.html?service=website&amp;note=I%20liked%20the%20{d['title'].replace(' ', '%20').replace('&', '%26')}%20({d['label'].replace(' ', '%20')})%20demo%20and%20want%20a%20landing%20page%20from%20%E2%82%B93%2C999.#brief"
         out.append(f'''<article class="shot-card tilt-card reveal" data-cat="{d['cat']}"{delay}>
  <div class="shot-glare" aria-hidden="true"></div>
- <div class="shot-chrome" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="shot-url">{d['live']}</span><span class="demo-chip">Demo Concept</span></div>
+ <div class="shot-chrome" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="shot-url">{d['live']}</span><span class="demo-chip">Demo by Dhanvista</span></div>
  <div class="shot-img-wrap">
-  <img src="{d['img']}" alt="{d['title']} — {d['subtitle']} sample landing page screenshot" loading="lazy" width="1280" height="720">
+  <span class="shot-stamp" aria-hidden="true">Demo by Dhanvista</span>
+  <img src="{d['img']}" alt="{d['title']} — {d['subtitle']} sample landing page screenshot — Demo by Dhanvista" loading="lazy" decoding="async" width="1280" height="720">
   <div class="shot-overlay">
    <button class="ov-btn" type="button" data-zoom="{d['img']}" data-title="{d['title']} — {d['subtitle']}" data-live="{d['live']}">{ICO_ZOOM}<span>Zoom</span></button>
    <a class="ov-btn primary" href="{d['live']}" target="_blank" rel="noopener">{ICO_EXT}<span>Live Demo</span></a>
@@ -285,7 +315,7 @@ def crumbs(name, file):
     return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>\n'
 
 def page(file, title, desc, body, extra="", keywords="", og_img="assets/demo-clinic.jpg"):
-    open(file, "w", encoding="utf-8").write(head(file, title, desc, extra, keywords, og_img) + header(file) + body + footer())
+    open(file, "w", encoding="utf-8").write(head(file, title, desc, extra, keywords, og_img) + header(file) + body + footer(file))
 
 # ---------------- HOME ----------------
 ld_home = json.dumps({
@@ -293,7 +323,7 @@ ld_home = json.dumps({
     "@type": "ProfessionalService",
     "@id": BASE + "#business",
     "name": f"{BRAND_MAIN} — {BRAND_SUB}",
-    "alternateName": [BRAND_SUB, "Dhanvista", "SiteBanao", "SiteBanao by Dhanvista"],
+    "alternateName": [BRAND_SUB, "Dhanvista Software", "Dhanvista", "SiteBanao", "SiteBanao by Dhanvista"],
     "url": BASE,
     "description": "Colorful, high-converting landing page maker & website studio starting from ₹3,999. Built by Dhanvista. Abhishek Kumar in New Delhi, India.",
     "image": [BASE + d["img"] for d in DEMOS],
@@ -358,6 +388,7 @@ home = f'''<section class="hero">
     <span class="big-site">{BRAND_MAIN}</span>
     <span class="lockup-meta"><b>{BRAND_SUB}</b><small><span class="pulse" aria-hidden="true"></span> Landing Page Maker Studio &middot; New Delhi</small></span>
    </div>
+   <div class="mob-mode-chip" aria-hidden="true">&#128241; App-Optimized Mobile View</div>
    <h1>Turn Every Visitor Into a <span class="grad-txt">Paying Customer</span></h1>
    <p class="lede">We specialize in <b>high-converting, colorful, mobile-first landing pages</b> built to impress at first glance &mdash; launching from <b>&#8377;3,999</b>. Preview real interactive demos below, pick your vibe, and launch with Abhishek directly.</p>
    <div class="hero-actions">
@@ -376,8 +407,8 @@ home = f'''<section class="hero">
     <figure class="card-3d c-back-l"><img src="assets/demo-realestate.jpg" alt="Real estate sample landing page" width="1280" height="720"></figure>
     <figure class="card-3d c-back-r"><img src="assets/demo-cafe.jpg" alt="Cafe sample landing page" width="1280" height="720"></figure>
     <figure class="card-3d c-main">
-     <div class="shot-chrome" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="shot-url">sitebanao.info/demos/clinic.html</span></div>
-     <img src="assets/demo-clinic.jpg" alt="AuraSmile dental clinic sample landing page by SiteBanao" width="1280" height="720" fetchpriority="high" decoding="async">
+     <div class="shot-chrome" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="shot-url">sitebanao.info/demos/clinic.html</span><span class="demo-chip">Demo by Dhanvista</span></div>
+     <img src="assets/demo-clinic.jpg" alt="AuraSmile dental clinic sample landing page — Demo by Dhanvista" width="1280" height="720" fetchpriority="high" decoding="async">
     </figure>
     <div class="float-badge fb-1"><span>&#128293; Landing Pages</span><b>From &#8377;3,999</b></div>
     <div class="float-badge fb-2"><span>&#9889; Ready to Convert</span><b>WhatsApp + SEO</b></div>
@@ -407,8 +438,10 @@ home = f'''<section class="hero">
    <button type="button" class="flt" data-filter="realestate">Real Estate</button>
   </div>
  </div>
+ <div class="swipe-hint" aria-hidden="true">Swipe demos &rarr;</div>
  <div class="shot-grid" id="shotGrid">{demo_cards_html()}</div>
- <p class="demo-disclaimer">Note: AuraSmile, VerveThreads, Masala &amp; Roast, and SkylineNest are fictional sample demo concepts built to demonstrate our visual and interactive quality.</p>
+ <div class="carousel-dots" id="shotDots" aria-hidden="true"></div>
+ <p class="demo-disclaimer">Every sample website above is labeled <b>Demo by Dhanvista</b> &mdash; fictional concepts built to demonstrate our visual and interactive quality.</p>
 </div></section>
 
 <section id="live-demo" class="tint"><div class="wrap">
@@ -426,7 +459,8 @@ home = f'''<section class="hero">
   <h2>Start big without a huge agency bill</h2>
   <p class="lede mute">Landing pages start at a clear <b>&#8377;3,999</b>. Full stores, business software and mobile apps are custom-quoted after reviewing your goals.</p>
  </div>
- <div class="price-grid">
+ <div class="swipe-hint" aria-hidden="true">Swipe packages &rarr;</div>
+ <div class="price-grid" id="priceGrid">
   <article class="p-card popular reveal">
    <span class="p-ribbon">&#9733; Most Popular &middot; Grand Launch</span>
    <div class="p-ico c1">{ICO_WEB}</div>
@@ -472,6 +506,7 @@ home = f'''<section class="hero">
    <a class="btn alt" style="width:100%;margin-top:auto" href="contact.html?service=app&amp;note=I%20want%20an%20Android%20%26%20iOS%20mobile%20app.#brief">Discuss App Idea</a>
   </article>
  </div>
+ <div class="carousel-dots" id="priceDots" aria-hidden="true"></div>
  <p class="hint" style="text-align:center;margin-top:18px">Domain, hosting &amp; extra custom pages/integrations are quoted transparently up front before any work begins.</p>
 </div></section>
 
@@ -546,7 +581,7 @@ ld_site = json.dumps({
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": f"{BRAND_MAIN} — {BRAND_SUB}",
-    "alternateName": ["Dhanvista", "SiteBanao", BRAND_SUB],
+    "alternateName": ["Dhanvista Software", "Dhanvista", "SiteBanao", BRAND_SUB],
     "url": BASE,
     "inLanguage": "en-IN",
     "potentialAction": {
@@ -561,7 +596,7 @@ page(
     "Professional landing page maker, website designer, custom software & app developer in New Delhi & India. Pages from ₹3,999 by SiteBanao (Dhanvista. Abhishek Kumar).",
     home,
     f'<script type="application/ld+json">{ld_home}</script>\n<script type="application/ld+json">{ld_site}</script>\n',
-    "SiteBanao, Dhanvista, landing page maker near me, best website designer near me, website developer Delhi NCR, landing page 3999, affordable website maker India, app developer near me, software developer New Delhi, ERP CRM developer India, Flutter app developer, custom website design, WhatsApp landing page, ecommerce store maker",
+    "SiteBanao, Dhanvista, Dhanvista Software, landing page maker near me, best website designer near me, website developer Delhi NCR, landing page 3999, affordable website maker India, app developer near me, software developer New Delhi, ERP CRM developer India, Flutter app developer, custom website design, WhatsApp landing page, ecommerce store maker",
 )
 
 # ---------------- LIVE DEMOS PAGE ----------------
@@ -571,7 +606,9 @@ work = f'''<div class="page-head color-head"><div class="wrap">
  <p class="lede">Click, zoom, filter and test all 4 colorful landing page concepts built by <b>{BRAND_MAIN} &middot; {BRAND_SUB}</b> &mdash; plus watch our app + admin dashboard walkthrough video.</p>
 </div></div>
 <section><div class="wrap">
+ <div class="swipe-hint" aria-hidden="true">Swipe demos &rarr;</div>
  <div class="shot-grid" id="shotGrid">{demo_cards_html()}</div>
+ <div class="carousel-dots" id="shotDots" aria-hidden="true"></div>
 </div></section>
 <section class="tint"><div class="wrap">
  <div class="sec-center reveal"><span class="eyebrow cyan">Desktop &amp; Mobile 3D</span><h2>Try any demo inside the frame</h2></div>
