@@ -1,4 +1,4 @@
-/* Site · Dhanvesta. Abhishek Kumar — Colorful 3D Flagship Landing Page Maker Theme */
+/* SiteBanao · Dhanvista. Abhishek Kumar — Colorful 3D Flagship Landing Page Maker Theme */
 :root{
   --paper:#ffffff;--mist:#f5f6ff;--ink:#0b1026;--body:#313b5c;--mute:#5b6687;
   --indigo:#4338ca;--blue:#2563eb;--blue-d:#1d4ed8;--pink:#ec4899;--violet:#7c3aed;
@@ -53,14 +53,14 @@ section{padding:88px 0}
 .pulse{display:inline-block;width:8px;height:8px;border-radius:50%;background:#10b981;margin-right:4px;box-shadow:0 0 0 0 rgba(16,185,129,.6);animation:pulse 2s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(16,185,129,.6)}70%{box-shadow:0 0 0 8px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
 
-/* header with monumental "Site" + "Dhanvesta. Abhishek Kumar" lockup */
+/* header with monumental "SiteBanao" + "Dhanvista. Abhishek Kumar" lockup */
 header.top{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(221,227,245,.85);transition:box-shadow .2s,background .2s}
 header.top.scrolled{background:rgba(255,255,255,.96);box-shadow:0 10px 30px rgba(15,23,42,.08)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:74px}
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none}
 .brand img{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:#fff;box-shadow:0 6px 14px rgba(67,56,202,.14)}
 .brand-txt{display:flex;flex-direction:column;line-height:1}
-.brand-big{font:800 1.9rem var(--display);letter-spacing:-.04em;background:var(--grad-brand);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:.95}
+.brand-big{font:800 1.62rem var(--display);letter-spacing:-.04em;background:var(--grad-brand);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:.96}
 .brand-txt small{font:700 .72rem var(--text);color:var(--ink);letter-spacing:.01em;margin-top:3px;white-space:nowrap}
 nav.main{display:flex;gap:4px}
 nav.main a{text-decoration:none;font-weight:600;font-size:.93rem;padding:8px 12px;border-radius:10px;color:var(--body);transition:all .15s}
@@ -96,9 +96,9 @@ nav.main a[aria-current=page]{color:#fff;background:var(--grad-brand)}
 @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(28px,20px) scale(1.08)}}
 .hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.02fr .98fr;gap:48px;align-items:center}
 
-/* Giant "Site" + "Dhanvesta. Abhishek Kumar" lockup */
-.hero-lockup{display:inline-flex;align-items:center;gap:14px;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border:1.5px solid rgba(199,210,254,.9);padding:8px 18px 8px 16px;border-radius:20px;margin-bottom:22px;box-shadow:var(--shadow-sm)}
-.big-site{font:800 clamp(2.5rem,5vw,3.4rem)/0.9 var(--display);letter-spacing:-.045em;background:var(--grad-brand);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* Giant "SiteBanao" + "Dhanvista. Abhishek Kumar" lockup */
+.hero-lockup{display:inline-flex;align-items:center;gap:14px;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border:1.5px solid rgba(199,210,254,.9);padding:10px 20px 10px 16px;border-radius:20px;margin-bottom:22px;box-shadow:var(--shadow-sm)}
+.big-site{font:800 clamp(2.1rem,4.1vw,3rem)/0.92 var(--display);letter-spacing:-.04em;background:var(--grad-brand);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lockup-meta{display:flex;flex-direction:column;border-left:2px solid var(--line);padding-left:14px;line-height:1.25}
 .lockup-meta b{font:800 1.02rem var(--display);color:var(--ink)}
 .lockup-meta small{font-size:.78rem;color:var(--mute);display:flex;align-items:center;gap:3px;margin-top:2px}
