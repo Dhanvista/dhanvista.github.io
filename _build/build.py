@@ -6,11 +6,11 @@ BASE = "https://sitebanao.info/"
 WA = "919555613854"
 PHONE = "+91 9555613854"
 EMAIL = "contact@sitebanao.info"
-BRAND_MAIN = "Site"
-BRAND_SUB = "Dhanvesta. Abhishek Kumar"
-WA_HI = "https://wa.me/%s?text=Hi%%20Abhishek%%2C%%20I%%20want%%20a%%20landing%%20page%%20from%%20Site%%20(Dhanvesta.%%20Abhishek%%20Kumar)." % WA
+BRAND_MAIN = "SiteBanao"
+BRAND_SUB = "Dhanvista. Abhishek Kumar"
+WA_HI = f"https://wa.me/{WA}?text=Hi%20Abhishek%2C%20I%20want%20a%20landing%20page%20from%20SiteBanao%20(Dhanvista.%20Abhishek%20Kumar)."
 WA_3999 = f"https://wa.me/{WA}?text=Hi%20Abhishek%2C%20I%20want%20to%20book%20a%20professional%20landing%20page%20starting%20from%20%E2%82%B93%2C999."
-MAIL_HI = "mailto:%s?subject=Landing%%20page%%20requirement%%20for%%20Site%%20-%%20Dhanvesta.%%20Abhishek%%20Kumar" % EMAIL
+MAIL_HI = f"mailto:{EMAIL}?subject=Landing%20page%20requirement%20for%20SiteBanao%20-%20Dhanvista.%20Abhishek%20Kumar"
 
 NAV = [
     ("index.html", "Home"),
@@ -266,9 +266,9 @@ ld_home = json.dumps({
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     "name": f"{BRAND_MAIN} — {BRAND_SUB}",
-    "alternateName": [BRAND_SUB, "Dhanvista", "SiteBanao", "Site by Dhanvesta"],
+    "alternateName": [BRAND_SUB, "Dhanvista", "SiteBanao", "SiteBanao by Dhanvista"],
     "url": BASE,
-    "description": "Colorful, high-converting landing page maker & website studio starting from ₹3,999. Built by Dhanvesta. Abhishek Kumar in New Delhi, India.",
+    "description": "Colorful, high-converting landing page maker & website studio starting from ₹3,999. Built by Dhanvista. Abhishek Kumar in New Delhi, India.",
     "image": BASE + "assets/demo-clinic.jpg",
     "logo": BASE + "assets/logo-large.png",
     "telephone": "+919555613854",
