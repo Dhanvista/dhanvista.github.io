@@ -1,7 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://sitebanao.info/</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://sitebanao.info/work.html</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://sitebanao.info/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image><image:loc>https://sitebanao.info/assets/demo-clinic.jpg</image:loc><image:title>AuraSmile Care — Dental &amp; Clinic Landing Page by SiteBanao</image:title></image:image>
+    <image:image><image:loc>https://sitebanao.info/assets/demo-store.jpg</image:loc><image:title>VerveThreads — D2C Fashion &amp; Sneaker Store by SiteBanao</image:title></image:image>
+    <image:image><image:loc>https://sitebanao.info/assets/demo-cafe.jpg</image:loc><image:title>Masala &amp; Roast — Artisan Café &amp; Kitchen by SiteBanao</image:title></image:image>
+    <image:image><image:loc>https://sitebanao.info/assets/demo-realestate.jpg</image:loc><image:title>SkylineNest — Luxury Homes &amp; Interiors by SiteBanao</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://sitebanao.info/work.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image><image:loc>https://sitebanao.info/assets/demo-clinic.jpg</image:loc><image:title>AuraSmile Care — Dental &amp; Clinic Landing Page by SiteBanao</image:title></image:image>
+    <image:image><image:loc>https://sitebanao.info/assets/demo-store.jpg</image:loc><image:title>VerveThreads — D2C Fashion &amp; Sneaker Store by SiteBanao</image:title></image:image>
+    <image:image><image:loc>https://sitebanao.info/assets/demo-cafe.jpg</image:loc><image:title>Masala &amp; Roast — Artisan Café &amp; Kitchen by SiteBanao</image:title></image:image>
+    <image:image><image:loc>https://sitebanao.info/assets/demo-realestate.jpg</image:loc><image:title>SkylineNest — Luxury Homes &amp; Interiors by SiteBanao</image:title></image:image>
+  </url>
   <url><loc>https://sitebanao.info/services.html</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://sitebanao.info/process.html</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://sitebanao.info/about.html</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
