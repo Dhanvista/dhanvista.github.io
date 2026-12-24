@@ -7,17 +7,78 @@ var reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
 var waLink=function(t){return "https://wa.me/"+WA+(t?"?text="+encodeURIComponent(t):"")};
 var mailLink=function(sub,body){return "mailto:"+EMAIL+"?subject="+encodeURIComponent(sub||"Landing page requirement — SiteBanao · Dhanvista. Abhishek Kumar")+(body?"&body="+encodeURIComponent(body):"")};
 
-/* year + sticky header shadow + mobile menu */
+/* real-time device sync: mobile (app mode) | tablet | desktop (3D studio mode) */
+var mqMob=matchMedia("(max-width:768px)"),mqTab=matchMedia("(max-width:980px)");
+function syncDevice(firstRun){
+  var dev=mqMob.matches?"mobile":mqTab.matches?"tablet":"desktop";
+  document.documentElement.setAttribute("data-device",dev);
+  /* auto-sync live previewer mode on load & breakpoint switch */
+  var stage=$("#pvStage");
+  if(stage&&firstRun!==false){
+    var mBtns=$$(".mode-btn"),wantMob=dev==="mobile";
+    stage.classList.toggle("mob",wantMob);
+    stage.classList.toggle("desk",!wantMob);
+    mBtns.forEach(function(b){b.classList.toggle("act",(b.getAttribute("data-mode")==="mob")===wantMob)});
+  }
+}
+syncDevice(true);
+var onBp=function(){syncDevice(true)};
+if(mqMob.addEventListener){mqMob.addEventListener("change",onBp);mqTab.addEventListener("change",onBp)}
+
+/* year + scroll progress rainbow bar + sticky header shadow + mobile bottom-sheet menu */
 var yr=$("#yr");if(yr)yr.textContent=new Date().getFullYear();
-var hdr=$("#topHdr");
-if(hdr){
-  var onScroll=function(){hdr.classList.toggle("scrolled",window.scrollY>12)};
-  onScroll();window.addEventListener("scroll",onScroll,{passive:true});
+var hdr=$("#topHdr"),prog=$("#scrollProg"),rafTick=false;
+function onScroll(){
+  if(hdr)hdr.classList.toggle("scrolled",window.scrollY>12);
+  if(prog&&!rafTick){
+    rafTick=true;
+    requestAnimationFrame(function(){
+      var max=document.documentElement.scrollHeight-window.innerHeight;
+      prog.style.width=(max>0?Math.min(100,(window.scrollY/max)*100):0).toFixed(2)+"%";
+      rafTick=false;
+    });
+  }
 }
-var mb=$("#menuBtn"),dr=$("#drawer");
+onScroll();window.addEventListener("scroll",onScroll,{passive:true});
+
+var mb=$("#menuBtn"),dr=$("#drawer"),sbg=$("#sheetBg");
+function setMenu(open){
+  if(!mb||!dr)return;
+  dr.classList.toggle("open",open);
+  mb.setAttribute("aria-expanded",open);
+  mb.innerHTML=open?"&#10005;":"&#9776;";
+  if(sbg)sbg.hidden=!(open&&mqMob.matches);
+}
 if(mb&&dr){
-  mb.addEventListener("click",function(){var o=dr.classList.toggle("open");mb.setAttribute("aria-expanded",o);mb.innerHTML=o?"&#10005;":"&#9776;"});
+  mb.addEventListener("click",function(){setMenu(!dr.classList.contains("open"))});
 }
+if(sbg){
+  sbg.addEventListener("click",function(){setMenu(false);if(box&&box.classList.contains("open"))closeChat()});
+}
+
+/* mobile swipe carousel dot pagers */
+function bindDots(trackSel,dotsSel){
+  var tr=$(trackSel),dt=$(dotsSel);if(!tr||!dt)return;
+  var cards=$$(":scope > *",tr);if(cards.length<2)return;
+  dt.innerHTML="";
+  var dots=cards.map(function(c,idx){
+    var dot=document.createElement("i");if(idx===0)dot.className="act";
+    dot.addEventListener("click",function(){c.scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"})});
+    dt.appendChild(dot);return dot;
+  });
+  var tTick=false;
+  tr.addEventListener("scroll",function(){
+    if(tTick)return;tTick=true;
+    requestAnimationFrame(function(){
+      var mid=tr.scrollLeft+tr.clientWidth/2,best=0,bd=1e9;
+      cards.forEach(function(c,i){var d=Math.abs((c.offsetLeft+c.offsetWidth/2)-mid);if(d<bd){bd=d;best=i}});
+      dots.forEach(function(d,i){d.classList.toggle("act",i===best)});
+      tTick=false;
+    });
+  },{passive:true});
+}
+bindDots("#shotGrid","#shotDots");
+bindDots("#priceGrid","#priceDots");
 
 /* smooth scroll reveal */
 var revs=$$(".reveal");
@@ -78,6 +139,7 @@ if(fbar){
       $$("#shotGrid .shot-card").forEach(function(c){
         c.classList.toggle("hide",!(cat==="all"||c.getAttribute("data-cat")===cat));
       });
+      var sg=$("#shotGrid");if(sg)sg.scrollTo({left:0,behavior:"smooth"});
     });
   });
 }
@@ -292,13 +354,17 @@ QUICK.forEach(function(q){
   b.addEventListener("click",function(){ask(q[0])});quick.appendChild(b);
 });
 function openChat(){
+  setMenu(false);
   box.classList.add("open");btn.setAttribute("aria-expanded","true");
+  if(sbg&&mqMob.matches)sbg.hidden=false;
   if(!started){started=true;addMsg("bot","Hi! Welcome to SiteBanao · Dhanvista. Abhishek Kumar.\nLanding pages start from ₹3,999! Want to see live demos or book yours?")}
-  setTimeout(function(){input.focus()},50);
+  setTimeout(function(){if(!mqMob.matches)input.focus()},80);
 }
-function closeChat(){box.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.focus()}
+function closeChat(){box.classList.remove("open");btn.setAttribute("aria-expanded","false");if(sbg&&!(dr&&dr.classList.contains("open")))sbg.hidden=true;if(!mqMob.matches)btn.focus()}
 btn.addEventListener("click",function(){box.classList.contains("open")?closeChat():openChat()});
+var mobCT=$("#mobChatTab");
+if(mobCT){mobCT.addEventListener("click",function(){box.classList.contains("open")?closeChat():openChat()})}
 $("#chatX").addEventListener("click",closeChat);
-document.addEventListener("keydown",function(e){if(e.key==="Escape"&&box.classList.contains("open"))closeChat()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){if(box.classList.contains("open"))closeChat();if(dr&&dr.classList.contains("open"))setMenu(false)}});
 $("#chatForm").addEventListener("submit",function(e){e.preventDefault();var v=input.value;input.value="";ask(v)});
 })();
